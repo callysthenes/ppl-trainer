@@ -1,0 +1,107 @@
+{
+ "title": "Human Performance & Limitations",
+ "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
+ "note": "Wording has been rephrased from the source material; flagged answers were corrected against standard references during review.",
+ "questions": [
+  {
+   "id": "hpl-001",
+   "paper": 1,
+   "q": "The peripheral, central and autonomic systems of the body together make up which system?",
+   "choices": ["Circulatory system", "Nervous system", "Cardiac system", "Digestive system"],
+   "answer": "B",
+   "explanation": "The nervous system consists of the central nervous system (brain and spinal cord — the master controller), plus the peripheral and autonomic systems, which handle functions such as heart rate, digestion and sweating without conscious effort.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-002",
+   "paper": 1,
+   "q": "Which system carries the blood around the body?",
+   "choices": ["The nervous system", "The digestive system", "The cardiac system", "The circulatory system"],
+   "answer": "D",
+   "explanation": "The circulatory (cardiovascular) system pumps blood to the tissues, delivering oxygen and nutrients and carrying away carbon dioxide and other waste products.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-003",
+   "paper": 1,
+   "q": "As altitude increases, the proportion of oxygen in the atmosphere:",
+   "choices": ["Increases", "Decreases", "Stays the same", "Increases at first, then decreases"],
+   "answer": "C",
+   "explanation": "The mixture of gases stays constant — about 78% nitrogen and 21% oxygen — but the total number of molecules (and therefore the mass of oxygen per breath) falls with altitude.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-004",
+   "paper": 1,
+   "q": "A condition in which the body does not receive enough oxygen to meet its needs is called:",
+   "choices": ["Hypoxia", "Hypoglycaemia", "Hypochondria", "Hyperventilation"],
+   "answer": "A",
+   "explanation": "Hypoxia is a deficiency of oxygen reaching the brain and body tissues.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-005",
+   "paper": 1,
+   "q": "Which of the following are early signs that hypoxia is developing?",
+   "choices": ["Dizziness with tingling in the fingers", "A feeling of euphoria together with clumsiness and impaired judgement", "Anxiety accompanied by tingling fingers", "Hot flushes and clumsiness"],
+   "answer": "B",
+   "explanation": "Hypoxia typically begins with a false sense of well-being (euphoria), impaired judgement and clumsiness — which is exactly what makes it dangerous: the sufferer feels fine. Dizziness and tingling tend to come later.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-006",
+   "paper": 1,
+   "q": "Chemical receptors in the brain regulate our breathing. They are most sensitive to changes in the level of:",
+   "choices": ["Nitrogen", "Oxygen", "Carbon dioxide", "Calcium"],
+   "answer": "C",
+   "explanation": "The brain's receptors respond mainly to the amount of carbon dioxide in the blood: a rise triggers faster breathing, a fall slows it down.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-007",
+   "paper": 1,
+   "q": "How is “time of useful consciousness” best described?",
+   "choices": ["The time between the onset of hypoxia and unconsciousness", "The time between the air supply failing and unconsciousness", "How long a pilot can still perform useful tasks before hypoxia degrades their ability", "How long a pilot has before euphoria begins"],
+   "answer": "C",
+   "explanation": "Time of useful consciousness is the period during which a pilot can still function effectively without supplemental oxygen before hypoxia takes hold. Effects usually begin above 10,000 ft — earlier in smokers — and worsen rapidly with altitude.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-008",
+   "paper": 1,
+   "q": "Although it varies between individuals, hypoxia should generally not affect a pilot operating at or below:",
+   "choices": ["8,000 ft", "9,000 ft", "10,000 ft", "12,000 ft"],
+   "answer": "C",
+   "explanation": "Above 8,000 ft oxygen deprivation can start to show, particularly under stress, but at 10,000 ft most people still cope for short periods. Prolonged flight above 10,000 ft calls for supplemental oxygen.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-009",
+   "paper": 1,
+   "q": "The high pressure experienced when scuba diving increases the amount of nitrogen dissolved in the body tissues. Why does this matter to pilots?",
+   "choices": ["The muscles may start to cramp", "Nitrogen bubbles can form when the pressure is reduced", "Nitrogen bubbles form as the pressure increases", "It causes dizziness and nausea while diving"],
+   "answer": "B",
+   "explanation": "Diving compresses nitrogen into the blood and tissues. If you then fly, the reduced cabin pressure lets that nitrogen come out of solution as bubbles — decompression sickness (“the bends”), which has occurred at altitudes as low as 6,000 ft. Allow a suitable interval after diving before flying.",
+   "source": "APM Volume 6, Section 1, Chapter 1 — Human Physiology & High Altitudes"
+  },
+  {
+   "id": "hpl-010",
+   "paper": 1,
+   "q": "The range of human hearing is approximately:",
+   "choices": ["20 to 20,000 Hz", "20 to 200,000 Hz", "200 to 20,000 Hz", "200 to 200,000 Hz"],
+   "answer": "A",
+   "explanation": "Human hearing runs from about 20 Hz to 20,000 Hz; the voice frequencies important for RT lie between roughly 500 Hz and 3,000 Hz.",
+   "source": "APM Volume 6, Section 1, Chapter 3 — Hearing and Balance"
+  },
+  {
+   "id": "hpl-017",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "A pilot wants to take an over-the-counter medicine that does not require a prescription. Before flying he should:",
+   "choices": ["Confirm the side effects have been assessed and are minor", "Check whether the drug has any side effects, then decide himself", "Seek advice from a CAA Authorised Medical Examiner", "Simply be alert for any performance-reducing side effects while flying"],
+   "answer": "C",
+   "explanation": "Many non-prescription remedies (cold cures, antihistamines, sleep aids) degrade pilot performance. Advice should be sought from a CAA Authorised Medical Examiner (AME) or your doctor before flying with any medication.",
+   "source": "APM Volume 6, Section 1, Chapter 9 — The Flight Deck"
+  }
+ ]
+}

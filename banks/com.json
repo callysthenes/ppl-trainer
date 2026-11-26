@@ -1,0 +1,67 @@
+{
+ "title": "Communications",
+ "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
+ "note": "Wording rephrased from the source material; flagged answers were corrected against CAP 413 / standard RT references during review.",
+ "questions": [
+  {
+   "id": "com-005",
+   "paper": 1,
+   "review": "stem repaired — merged pronunciation questions removed, keeping the VMC-reply question; explanation rewritten — source pairing was misaligned",
+   "q": "ATC asks you: “Are you able to maintain VMC?” Which reply is correct?",
+   "choices": ["Wilco", "Roger", "“Affirm” or “Negative”", "“Yes” or “No”"],
+   "answer": "C",
+   "explanation": "When a question can be answered yes or no, use “Affirm” or “Negative”. “Wilco” means “I understand and will comply” with an instruction, and “Roger” only means “I have received all of your transmission” — neither answers the question.",
+   "source": "APM Volume 7, Section 1, Chapter 2 — What to Say"
+  },
+  {
+   "id": "com-007",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "How may the call sign “HELAIR G-HBAH” be abbreviated?",
+   "choices": ["Golf Alpha Hotel", "Helair Golf Alpha Hotel", "Bravo Alpha Hotel", "Helair Alpha Hotel"],
+   "answer": "C",
+   "explanation": "After initial contact, an aircraft call sign may be shortened to the telephony of the operator plus the last three letters of the registration — here “Helair Bravo Alpha Hotel”. Of the options given, the correct abbreviation of the registration part is Bravo Alpha Hotel.",
+   "source": "APM Volume 7, Section 1, Chapter 2 — What to Say"
+  },
+  {
+   "id": "com-017",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination); answer corrected (marked answer belonged to a different question — ATIS is Automatic Terminal Information Service); explanation rewritten",
+   "q": "What does the abbreviation “ATIS” stand for?",
+   "choices": ["Aeronautical Traffic Information Service", "Automatic Terminal Information Service", "Air Traffic Information Service", "Airport Terminal Information Service"],
+   "answer": "B",
+   "explanation": "ATIS is the Automatic Terminal Information Service — a continuous recorded broadcast of aerodrome information such as weather, runway in use and NOTAM items, given a code letter that is acknowledged on first contact.",
+   "source": "APM Volume 7, Section 1, Chapter 3 — Aerodrome Operations"
+  },
+  {
+   "id": "com-019",
+   "paper": 1,
+   "review": "answer corrected to current CAP 413 phraseology (ready for departure); explanation rewritten — source pairing was misaligned",
+   "q": "Which transmission tells ATC that you are ready to take off?",
+   "choices": ["“Request take-off”", "“Ready for take-off”", "“Ready”", "“Ready for departure”"],
+   "answer": "D",
+   "explanation": "CAP 413 standard phraseology is “(callsign) ready for departure”. The word “departure” is used rather than “take-off”, which is reserved for the clearance itself.",
+   "source": "APM Volume 7, Section 1, Chapter 3 — Aerodrome Operations"
+  },
+  {
+   "id": "com-023",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination); answer corrected (source pairing was misaligned — distress traffic has priority, so other stations keep silent); explanation rewritten",
+   "q": "Having heard a distress message on your frequency, what should you do?",
+   "choices": ["Relay the message immediately", "Maintain radio silence", "Change frequency", "Ask ATC for a frequency change"],
+   "answer": "B",
+   "explanation": "Distress traffic has absolute priority on the frequency. Stations not involved in the emergency must maintain radio silence (impose silence if necessary) unless they can actually assist.",
+   "source": "APM Volume 7, Section 3, Chapter 8 — Emergency Procedures"
+  },
+  {
+   "id": "com-027",
+   "paper": 1,
+   "review": "answer corrected (source pairing was misaligned — POB belongs to flight-plan type reports, not the LARS message); explanation rewritten",
+   "q": "When a FIS unit providing a Lower Airspace Radar Service asks you to “pass your message”, what should your transmission contain?",
+   "choices": ["Call sign, altitude, position, departure and destination, persons on board", "Aircraft type, intentions, departure and destination, route, persons on board", "Call sign and aircraft type, departure point and destination, present position, altitude, and the service requested or your intentions", "Call sign, present position, next turning point and altitude"],
+   "answer": "C",
+   "explanation": "The initial call to a LARS unit should include: call sign, aircraft type, departure point and destination, present position, altitude/level, and the service requested or your intentions — everything the controller needs to identify you and decide what radar service can be given.",
+   "source": "APM Volume 7, Section 2, Chapter 6 — R/T in Uncontrolled Airspace"
+  }
+ ]
+}

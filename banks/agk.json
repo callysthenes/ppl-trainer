@@ -1,0 +1,78 @@
+{
+ "title": "Aircraft General Knowledge",
+ "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
+ "note": "Wording rephrased from the source material; flagged answers were corrected against standard references during review.",
+ "questions": [
+  {
+   "id": "agk-002",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination)",
+   "q": "On an air-cooled engine, what is the purpose of the cowling?",
+   "choices": ["To enclose the engine and trap heat around it", "To channel air around the cylinders to warm them evenly while reducing drag", "To channel air around the cylinders to cool them evenly while increasing drag", "To channel air around the cylinders to cool them evenly while keeping drag low"],
+   "answer": "C",
+   "review_answer": "answer verified (cowling cools, not heats); explanation rewritten — source pairing was misaligned",
+   "explanation": "The cowling and its internal baffles direct airflow around all cylinders so they cool evenly, and the cowling is streamlined to keep drag as low as possible.",
+   "source": "APM Volume 4, Section 2, Chapter 16 — The Aeroplane Engine"
+  },
+  {
+   "id": "agk-008",
+   "paper": 1,
+   "review": "answer corrected (source pairing was misaligned — marked answer belonged to a different question); explanation rewritten",
+   "q": "What effect will water in the fuel system have?",
+   "choices": ["It will cause icing", "It will contaminate the fuel and reduce engine power", "It will make the fuel freeze", "It will cause carburettor icing"],
+   "answer": "B",
+   "explanation": "Water in the fuel can cause a loss of power or even engine failure — which is why the fuel system is drained and checked before flight. (Carburettor icing, by contrast, comes from moisture in the air freezing in the carburettor, not from water in the fuel.)",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-012",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination); explanation rewritten — source pairing was misaligned",
+   "q": "Why are baffles fitted inside the engine cowling?",
+   "choices": ["To make the cowling stronger", "To guide the airflow evenly around all cylinders to help cooling", "To reduce the area for air leaving the engine compartment", "To control how much air enters the engine compartment"],
+   "answer": "B",
+   "explanation": "Baffles are metal plates that force the cooling air to flow around each cylinder in turn, so no cylinder is starved of cooling air and all reach a similar temperature.",
+   "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
+  },
+  {
+   "id": "agk-015",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "In a simple carburettor, how does the pressure in the float chamber compare with the pressure at the venturi?",
+   "choices": ["They are the same", "The float chamber pressure is lower", "The float chamber pressure is higher", "It varies with the RPM selected"],
+   "answer": "C",
+   "explanation": "The float chamber is vented to ambient pressure, while airflow accelerated through the venturi drops its static pressure. The higher pressure in the float chamber forces fuel into the low-pressure throat, where it mixes with the air.",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-021",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination); explanation rewritten — source pairing was misaligned",
+   "q": "What does the green arc on the airspeed indicator indicate?",
+   "choices": ["The flap operating range", "The caution range", "The range of maximum manoeuvring speed", "The normal operating speed range"],
+   "answer": "D",
+   "explanation": "The green arc spans the normal operating speed range, from full-flap stalling speed (VS1) up to the maximum structural cruising speed (VNO).",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-024",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "A vertical speed indicator works by measuring:",
+   "choices": ["The difference between static and dynamic pressure", "The rate of change of the difference between static and dynamic pressure", "The time taken to pass particular levels in a climb or descent", "The rate of change of static pressure"],
+   "answer": "D",
+   "explanation": "The VSI is fed with static pressure only. Inside, a metering unit lets the capsule pressure lag slightly behind the case pressure, so in a climb or descent the capsules deflect in proportion to the rate of change of static pressure — displayed as feet per minute.",
+   "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
+  },
+  {
+   "id": "agk-031",
+   "paper": 1,
+   "review": "stem repaired — three merged questions separated, keeping the wing-spar question; explanation rewritten — source pairing was misaligned",
+   "q": "Wing spars carry the main loads on the wing. Where lift is produced these are ...(i)... bending loads; where the fuselage and fuel tanks are supported they are ...(ii)... bending loads.",
+   "choices": ["(i) downward, (ii) downward", "(i) downward, (ii) upward", "(i) upward, (ii) downward", "(i) upward, (ii) upward"],
+   "answer": "C",
+   "explanation": "Lift acting along the span bends the wing upward, putting upward bending loads into the spar at the root. The weight of the fuselage and fuel in the tanks bends the spar downward at those attachment points.",
+   "source": "APM Volume 4, Section 1, Chapter 11 — Airframe"
+  }
+ ]
+}

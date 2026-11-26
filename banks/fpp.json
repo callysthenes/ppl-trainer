@@ -1,0 +1,87 @@
+{
+ "title": "Flight Planning & Performance",
+ "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
+ "note": "Wording rephrased from the source material; flagged answers were corrected against standard performance references during review.",
+ "questions": [
+  {
+   "id": "fpp-001",
+   "paper": 1,
+   "review": "stem repaired — two merged questions separated, keeping the pressure-altitude question; answer corrected (990 ft + 21 hPa × 30 ft = 1,620 ft); explanation rewritten",
+   "q": "Assume 1 hPa = 30 ft. If the aerodrome elevation is 990 ft and the QFE is 992 hPa, what is the pressure altitude?",
+   "choices": ["1,620 ft", "630 ft", "360 ft", "21 ft"],
+   "answer": "A",
+   "explanation": "Pressure altitude is measured from the 1013 hPa datum. The aerodrome is 21 hPa below it: 1013 − 992 = 21 hPa × 30 ft = 630 ft above the aerodrome, so pressure altitude = 990 + 630 = 1,620 ft.",
+   "source": "APM Volume 4, Section 3, Chapter 25 — Pressure Instruments"
+  },
+  {
+   "id": "fpp-004",
+   "paper": 1,
+   "review": "stem repaired (incomplete in the source OCR); explanation rewritten — source pairing was misaligned",
+   "q": "Taking off on a runway with a 2% down slope will ...(i)... the take-off distance by approximately ...(ii)...:",
+   "choices": ["(i) increase, (ii) 20%", "(i) decrease, (ii) 20%", "(i) increase, (ii) 10%", "(i) decrease, (ii) 10%"],
+   "answer": "D",
+   "explanation": "A downhill runway helps the aircraft accelerate, shortening the take-off run — by roughly 10% for each 2% of down slope. An up slope does the opposite.",
+   "source": "APM Volume 4, Section 4, Chapter 31 — Take-off & Landing Performance"
+  },
+  {
+   "id": "fpp-016",
+   "paper": 1,
+   "review": "stem repaired — merged figure question removed, keeping the approach-speed question; answer corrected (source pairing was misaligned — a faster approach lengthens the landing distance); explanation rewritten",
+   "q": "What effect does flying a higher approach speed than that recommended in the Flight Manual have on landing?",
+   "choices": ["None other than arriving a little earlier", "It will increase the landing distance", "It will reduce the landing distance but increase the braking required", "It will reduce the landing distance required"],
+   "answer": "B",
+   "explanation": "A faster approach means a faster touchdown speed and more kinetic energy to dissipate, so the landing run is longer. The Manual's recommended approach speed exists for exactly this reason.",
+   "source": "APM Volume 4, Section 4, Chapter 31 — Take-off & Landing Performance"
+  },
+  {
+   "id": "fpp-017",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "With all tanks full an aircraft holds 230 litres of fuel. If the fuel's specific gravity (SG) is 0.72, what is the approximate fuel weight in pounds?",
+   "choices": ["166 lbs", "364 lbs", "703 lbs", "75 lbs"],
+   "answer": "B",
+   "explanation": "230 L × 0.72 kg/L = 165.6 kg; 165.6 kg × 2.205 lb/kg ≈ 365 lb — closest to 364 lbs.",
+   "source": "APM Volume 4, Section 4, Chapter 33 — Mass & Balance"
+  },
+  {
+   "id": "fpp-018",
+   "paper": 1,
+   "review": "stem repaired — two merged questions separated, keeping the slope question; answer corrected (an up slope shortens the landing but lengthens the take-off); explanation rewritten",
+   "q": "Taking off and landing on a runway with an up slope will require:",
+   "choices": ["A longer landing distance and a longer take-off distance", "A longer landing distance but a shorter take-off distance", "A shorter landing distance and a shorter take-off distance", "A shorter landing distance but a longer take-off distance"],
+   "answer": "D",
+   "explanation": "An up slope helps the aircraft decelerate after touchdown, shortening the landing distance — by about 10% for each 2% of slope — but it resists acceleration on take-off, lengthening that run.",
+   "source": "APM Volume 4, Section 4, Chapter 31 — Take-off & Landing Performance"
+  },
+  {
+   "id": "fpp-024",
+   "paper": 1,
+   "review": "stem repaired — two merged questions separated, keeping the gliding question; answer corrected (source pairing was misaligned — a tailwind increases ground distance with an unchanged rate of descent); explanation rewritten",
+   "q": "Compared with gliding in still air, gliding with a tailwind will ...(i)... the ground distance covered and ...(ii)... the rate of descent:",
+   "choices": ["(i) reduce, (ii) reduce", "(i) increase, (ii) not change", "(i) increase, (ii) increase", "(i) not change, (ii) reduce"],
+   "answer": "B",
+   "explanation": "A tailwind adds to your speed over the ground while the aircraft's descent rate through the air stays the same, so you cover more ground for the same height loss.",
+   "source": "APM Volume 4, Section 4, Chapter 31 — Take-off & Landing Performance"
+  },
+  {
+   "id": "fpp-030",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "With all tanks full an aircraft holds 380 litres of fuel. If the fuel's specific gravity (SG) is 0.72, what is the approximate fuel weight in pounds?",
+   "choices": ["602 lbs", "274 lbs", "158 lbs", "699 lbs"],
+   "answer": "A",
+   "explanation": "380 L × 0.72 kg/L = 273.6 kg; 273.6 kg × 2.205 lb/kg ≈ 603 lb — closest to 602 lbs.",
+   "source": "APM Volume 4, Section 4, Chapter 33 — Mass & Balance"
+  },
+  {
+   "id": "fpp-032",
+   "paper": 1,
+   "review": "answer corrected (source pairing was misaligned — (460−355)/2500 = 4.2%); explanation rewritten",
+   "q": "What is the gradient of a 2,500 ft runway whose threshold elevations are 355 ft and 460 ft?",
+   "choices": ["4.2%", "32.6%", "6.5%", "3.7%"],
+   "answer": "A",
+   "explanation": "Gradient = height difference ÷ runway length: (460 − 355) ÷ 2,500 = 105 ÷ 2,500 = 0.042, i.e. a 4.2% slope.",
+   "source": "APM Volume 4, Section 4, Chapter 31 — Take-off & Landing Performance"
+  }
+ ]
+}

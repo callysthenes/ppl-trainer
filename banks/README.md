@@ -1,8 +1,15 @@
-# Question banks (local only — never commit)
+# Question banks
 
-This folder holds question banks played by the **EASA Question Banks**
-pack. Files here are gitignored on purpose: they are extracted from
-copyrighted books and are for **your personal study only**.
+This folder holds the question banks played by the **EASA Question Banks**
+pack. Each `*.json` file is one bank with two games in the suite: a
+mastery drill and an exam-style run.
+
+The banks are **adapted from practice questions in the Air Pilot's Manuals
+EASA PPL revision series** (originally extracted from scanned PDFs), then
+rephrased and reviewed: stems and options were cleaned of OCR damage,
+answers were verified against standard references, and a number of marked
+answers were corrected — mispairings from the damaged source are marked
+with a `"review"` field inside each file.
 
 ## Format
 
@@ -28,7 +35,7 @@ Each `*.json` file:
 
 Structure is validated on load — broken entries are skipped silently.
 
-## Generating banks from your own PDFs
+## Generating more banks from your own PDFs
 
 ```bash
 python3 tools/extract_banks.py "<path/to/question-bank-book.pdf>" <key> "<Title>"
@@ -36,6 +43,6 @@ python3 tools/extract_banks.py "<path/to/question-bank-book.pdf>" <key> "<Title>
 
 Works on the Pooleys *"Questions, Answers & Explanations"* series layout.
 The extractor is heuristic (the PDFs are scanned with imperfect OCR), so
-treat the output as a **draft**: check `answer` fields against the book
-before trusting a question, and delete anything that looks mangled.
-You can also just write bank files by hand in the format above.
+its output is a **draft**: review stems, options and answers against the
+book before committing anything, and keep raw extracts of copyrighted
+material out of the repo — the committed banks above have been rephrased.

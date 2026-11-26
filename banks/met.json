@@ -1,0 +1,57 @@
+{
+ "title": "Meteorology",
+ "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
+ "note": "Wording rephrased from the source material; flagged answers were corrected against standard references during review.",
+ "questions": [
+  {
+   "id": "met-010",
+   "paper": 1,
+   "review": "answer corrected (source pairing was misaligned — marked answer belonged to a different question); explanation rewritten",
+   "q": "In an area of low pressure, where warmer air at the surface is replaced by colder air, the front is called a:",
+   "choices": ["Warm front, sloping at about 1:50", "Warm front, sloping at about 1:150", "Cold front, sloping at about 1:50", "Cold front, sloping at about 1:150"],
+   "answer": "C",
+   "explanation": "When cold air advances and undercuts warmer air, the boundary is a cold front. Cold fronts are steep — a slope of roughly 1:50 — while warm fronts, which overrun colder air, slope gently at around 1:150.",
+   "source": "APM Volume 2, Section 2, Chapter 21 — Air Masses, Pressure Systems & Frontal Weather"
+  },
+  {
+   "id": "met-016",
+   "paper": 1,
+   "review": "stem repaired (OCR contamination); answer corrected (the north-east qualifier belongs to the decode); explanation rewritten — source pairing was misaligned",
+   "q": "A TAF for area D1 contains “ISOL 200 M FZFG/FG LAN NE”. What does this mean?",
+   "choices": ["In area D1 visibility will be reduced to 200 metres by freezing fog or fog", "Over land in the south-west of area D1 it will be foggy", "Isolated patches of freezing fog or fog will reduce the visibility in area D1 to 200 metres", "Surface visibility in area D1 will fall to 200 metres due to freezing fog or fog over land in the north-east of the area"],
+   "answer": "D",
+   "explanation": "Decode the abbreviations: ISOL = isolated, FZFG = freezing fog, FG = fog, LAN NE = over land in the north-east. So isolated freezing fog or fog patches will reduce surface visibility to 200 metres over the north-eastern part of area D1.",
+   "source": "APM Volume 2, Section 2, Chapter 21 — Air Masses, Pressure Systems & Frontal Weather"
+  },
+  {
+   "id": "met-025",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "Regarding sea breezes, which statement is correct?",
+   "choices": ["By day the surface wind blows onshore", "By day the surface wind blows parallel to the coast", "By night the surface wind blows onshore", "By night the surface wind blows parallel to the coast"],
+   "answer": "A",
+   "explanation": "By day the land heats faster than the sea; the warmer, rising air over land lowers the surface pressure there and cooler air flows in from the sea — an onshore breeze. At night the pattern reverses and the wind blows offshore.",
+   "source": "APM Volume 2, Section 2, Chapter 21 — Air Masses, Pressure Systems & Frontal Weather"
+  },
+  {
+   "id": "met-030",
+   "paper": 1,
+   "review": "options cleaned (OCR contamination); explanation rewritten — source pairing was misaligned",
+   "q": "A VFR flight is planned from Goodwood (EGHR) to Barton (EGCB): ETD 1300 UTC, time en route 2 h 30 min, flown at 1,500 ft AGL clear of cloud and in sight of the surface, assuming 5 km flight visibility; the aircraft is not approved for flight in known icing. Departure METAR: 03008KT 9999 SCT035 BKN040 15/01 Q1025 NOSIG. Destination TAF: 13012KT CAVOK, TEMPO 1517 3000, PROB30 TEMPO 1519 6000 +TSRA SCT020CB. What is the most sensible course of action?",
+   "choices": ["Departure conditions are fine; thunderstorms are simply forecast at the destination.", "Departure and the first half of the flight are fine; conditions at the destination are less ideal, so postpone the flight for at least 24 hours until improvement is likely.", "Departure conditions and the first half of the flight are well within limits, but from 1500 to 1900 UTC the destination forecasts temporary reductions in visibility with CBs below VFR limits; delay departure until about 1600 UTC, be ready to avoid isolated thunderstorms en route, and carry extra holding fuel in case a shower crosses the airfield on arrival.", "Departure conditions and the first half of the flight are fine; the destination will temporarily drop to 6,000 m visibility between 1500 and 1700 UTC, which is below limits, so delay take-off until 1600 UTC."],
+   "answer": "C",
+   "explanation": "The departure weather is well within VFR limits and so is the first half of the flight. With a 1530 UTC ETA you would arrive during the TEMPO period (1500–1700) of 3,000 m visibility in thunderstorms — below the 5 km needed. Delaying to about 1600 UTC avoids it; isolated CBs may still need dodging, so carry holding fuel.",
+   "source": "APM Volume 2, Section 2, Chapter 22 — Hazardous Conditions"
+  },
+  {
+   "id": "met-034",
+   "paper": 1,
+   "review": "explanation rewritten — source pairing was misaligned",
+   "q": "Which three ingredients are needed for a thunderstorm to develop?",
+   "choices": ["A deep layer of stable air, low humidity and orographic lifting", "A shallow layer of stable air, high humidity and a trigger action", "A deep layer of unstable air, low humidity and orographic lifting", "A deep layer of unstable air, high humidity and a trigger action"],
+   "answer": "D",
+   "explanation": "A thunderstorm needs: a deep layer of unstable air, enough moisture (high humidity), and a trigger to start the lifting (heating, orography or a front). Remember also that thunderstorms should be avoided by at least 10 nm — the dangers extend outside the cloud itself.",
+   "source": "APM Volume 2, Section 2, Chapter 22 — Hazardous Conditions"
+  }
+ ]
+}

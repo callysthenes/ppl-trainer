@@ -20,7 +20,7 @@ python3 ppl_trainer.py
 | 🅰️ Aviation Alphabet | ICAO/NATO phonetic alphabet — typing drill, time attack, flashcards |
 | 🚦 Air Law Essentials | light gun signals, squawk codes, semi-circular rule, VMC minima |
 | 🌡️ Conversions: Spain ↔ USA | ft/m, NM/km, °C/°F, hPa/inHg, kt/km/h, kg/lb, L/gal — endless generated drills with tolerance for mental-math shortcuts |
-| 📚 EASA Question Banks | real exam-style questions extracted from your own books — local files only, see [banks/README.md](banks/README.md) |
+| 📚 EASA Question Banks | 37 reviewed exam-style questions from 5 subjects (Human Performance, Aircraft General, Meteorology, Communications, Flight Planning) with explanations — see [banks/README.md](banks/README.md) |
 
 ## Question banks from your own books
 
