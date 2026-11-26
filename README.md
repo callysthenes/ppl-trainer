@@ -20,6 +20,7 @@ python3 aviation_alphabet.py    # the original standalone alphabet game
 |---|---|
 | 🅰️ Aviation Alphabet | ICAO/NATO phonetic alphabet, 5 game modes |
 | 🚦 Air Law Essentials | light gun signals, squawk codes, semi-circular rule, VMC minima |
+| 🌡️ Conversions: Spain ↔ USA | ft/m, NM/km, °C/°F, hPa/inHg, kt/km/h, kg/lb, L/gal — endless generated drills with tolerance for mental-math shortcuts |
 
 High scores are saved to `ppl_trainer_scores.json` (keyed per game).
 

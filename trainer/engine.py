@@ -106,6 +106,54 @@ def answers_match(user, answers):
     return False
 
 
+def parse_number(text):
+    """Extract the first number from free text.
+
+    Handles "59", "-40", "29.92", "1,500" (thousands) and "1,5"
+    (decimal comma, the Spanish convention).
+    """
+    m = re.search(r"-?\d[\d.,]*", str(text))
+    if not m:
+        return None
+    s = m.group(0)
+    if "," in s and "." in s:
+        s = s.replace(",", "")                # 1,500.25 → 1500.25
+    elif s.count(",") == 1 and re.search(r",\d{3}$", s):
+        s = s.replace(",", "")                # 1,500 → 1500
+    else:
+        s = s.replace(",", ".")               # 1,5 → 1.5
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def check_answer(raw, q):
+    """answers_match, plus optional numeric tolerance.
+
+    A question may carry "tolerance": 0.02 — the answer is then accepted
+    if the typed number is within 2% of the expected value, because real
+    conversions are done with mental-math shortcuts.
+    """
+    if answers_match(raw, q["answers"]):
+        return True
+    tol = q.get("tolerance")
+    if tol is None:
+        return False
+    got = parse_number(raw)
+    if got is None:
+        return False
+    for a in q["answers"]:
+        exp = parse_number(str(a))
+        if exp is None:
+            continue
+        if exp != 0 and abs(got - exp) / abs(exp) <= tol:
+            return True
+        if exp == 0 and abs(got - exp) <= tol:
+            return True
+    return False
+
+
 # ---------------------------------------------------------------- scores
 
 def load_highscores():
@@ -289,7 +337,7 @@ def run_quiz(game, timed=False):
             raw = input(f"{S.cyan}[{int(remaining):>2}s]{S.reset} {q.get('inline', q['text'])} ")
             if raw.strip().upper() == "Q":
                 break
-            ok = answers_match(raw, q["answers"])
+            ok = check_answer(raw, q)
             just_mastered = trainer.record(item_id, ok)
             mark = f"{S.green}✔{S.reset} {q['reveal']}" if ok else f"{S.red}✘{S.reset} {q['reveal']}"
             if ok and just_mastered:
@@ -299,7 +347,7 @@ def run_quiz(game, timed=False):
             raw = get_answer(q)
             if raw is None or raw.strip().upper() == "Q":
                 break
-            ok = answers_match(raw, q["answers"])
+            ok = check_answer(raw, q)
             q["last_raw"] = raw
             just_mastered = trainer.record(item_id, ok)
             feedback(ok, q, just_mastered)
