@@ -78,21 +78,6 @@ def _q_letter_to_word(letter):
     }
 
 
-def _q_multiple_choice(letter):
-    options = [letter]
-    while len(options) < 4:
-        pick = random.choice(LETTERS)
-        if pick not in options:
-            options.append(pick)
-    random.shuffle(options)
-    return {
-        "text": f"Which letter does “{NATO_ALPHABET[letter]}” {EMOJI[letter]} stand for?",
-        "choices": options,
-        "answers": [letter],
-        "reveal": _reveal(letter),
-    }
-
-
 def study_table():
     header("🅰️ The ICAO/NATO phonetic alphabet")
     rows = (len(LETTERS) + 1) // 2
@@ -125,11 +110,6 @@ PACK = {
             "type": "quiz", "key": "alphabet-letter-word",
             "name": "Letter → Word", "desc": "A → “Alfa” — the classic drill",
             "ids": LETTERS, "make_question": _q_letter_to_word, "label": _label,
-        },
-        {
-            "type": "quiz", "key": "alphabet-mc",
-            "name": "Multiple choice", "desc": "pick the right letter — easy warm-up",
-            "ids": LETTERS, "make_question": _q_multiple_choice, "label": _label,
         },
         {
             "type": "timed", "key": "alphabet-timed",

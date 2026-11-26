@@ -10,15 +10,14 @@ Terminal games to memorize pilot theory (PPL(A)), built around three ideas:
 ## Run
 
 ```bash
-python3 ppl_trainer.py          # the suite
-python3 aviation_alphabet.py    # the original standalone alphabet game
+python3 ppl_trainer.py
 ```
 
 ## Subjects
 
 | Pack | Contents |
 |---|---|
-| 🅰️ Aviation Alphabet | ICAO/NATO phonetic alphabet, 4 game modes |
+| 🅰️ Aviation Alphabet | ICAO/NATO phonetic alphabet — typing drill, time attack, flashcards |
 | 🚦 Air Law Essentials | light gun signals, squawk codes, semi-circular rule, VMC minima |
 | 🌡️ Conversions: Spain ↔ USA | ft/m, NM/km, °C/°F, hPa/inHg, kt/km/h, kg/lb, L/gal — endless generated drills with tolerance for mental-math shortcuts |
 

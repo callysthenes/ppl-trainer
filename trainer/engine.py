@@ -410,6 +410,15 @@ def finish(trainer, game):
     print(f"  Best streak:  {trainer.best_streak}")
     print(f"  Mastered:     {trainer.mastered_count()}/{len(trainer.focus)} items")
 
+    remaining = [i for i in trainer.focus if not trainer.mastered(i)]
+    if remaining:
+        print(f"  Remaining:    {S.yellow}{len(remaining)}/{len(trainer.focus)}{S.reset} to master")
+        preview = ", ".join(label_of(i) for i in remaining[:8])
+        more = f" … +{len(remaining) - 8} more" if len(remaining) > 8 else ""
+        print(f"  {S.dim}→ {preview}{more}{S.reset}")
+    else:
+        print(f"  Remaining:    none — full set mastered {S.yellow}🏆{S.reset}")
+
     if trainer.all_mastered():
         print(f"\n  {S.yellow}🏆 Every item mastered this session — flawless work!{S.reset}")
     else:
