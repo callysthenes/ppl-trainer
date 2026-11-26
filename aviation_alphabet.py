@@ -288,16 +288,6 @@ def ask_letter_to_word(letter):
     return is_correct(letter, answer), answer
 
 
-def ask_word_to_letter(letter):
-    # The picture appears with the word — pure reinforcement, no spoiler.
-    word = NATO_ALPHABET[letter]
-    print(f"\n{S.bold}Which letter is {S.magenta}“{word}”{S.reset} {EMOJI[letter]}{S.bold}?{S.reset}")
-    answer = input(f"{S.dim}Your answer (or Q to quit):{S.reset} ")
-    if answer.strip().upper() == "Q":
-        return None
-    return normalize(answer) == letter.lower(), answer
-
-
 def feedback(ok, letter, answer="", just_mastered=False):
     word = NATO_ALPHABET[letter]
     picture = f"{word} {EMOJI[letter]}  {S.dim}({MNEMONIC[letter]}){S.reset}"
@@ -462,11 +452,10 @@ def finish(trainer, mode_name):
 
 MENU = """
   1) Letter → Word        (A → "Alfa")              typing, the classic drill
-  2) Word → Letter        ("Alfa" 👏 → A)           typing, reverse direction
-  3) Multiple choice      (pick the right letter)   easy warm-up
-  4) Time attack          (60 seconds)              speed under pressure
-  5) Picture flashcards   (🅰️ 👏 🍫 mnemonics)      learn the associations
-  6) Study the table      (full alphabet + tips)
+  2) Multiple choice      (pick the right letter)   easy warm-up
+  3) Time attack          (60 seconds)              speed under pressure
+  4) Picture flashcards   (🅰️ 👏 🍫 mnemonics)      learn the associations
+  5) Study the table      (full alphabet + tips)
   q) Quit
 
   {dim}Letters need 2 correct in a row to be mastered; mastered letters
@@ -483,20 +472,18 @@ def main():
         if choice == "1":
             run_quiz("Letter → Word", ask_letter_to_word, "Letter → Word  (type the word)")
         elif choice == "2":
-            run_quiz("Word → Letter", ask_word_to_letter, "Word → Letter  (type the letter)")
-        elif choice == "3":
             run_quiz("Multiple choice", ask_multiple_choice, "Multiple choice  (pick the letter)")
-        elif choice == "4":
+        elif choice == "3":
             run_timed()
-        elif choice == "5":
+        elif choice == "4":
             show_flashcards()
-        elif choice == "6":
+        elif choice == "5":
             show_table()
         elif choice in ("q", "quit", "exit"):
             print(f"\n{S.cyan}Good luck, and happy landings! ✈{S.reset}\n")
             break
         else:
-            print(f"{S.yellow}Pick 1–6 or q.{S.reset}")
+            print(f"{S.yellow}Pick 1–5 or q.{S.reset}")
             time.sleep(0.8)
 
 

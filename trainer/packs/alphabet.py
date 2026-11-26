@@ -78,16 +78,6 @@ def _q_letter_to_word(letter):
     }
 
 
-def _q_word_to_letter(letter):
-    # The picture appears with the word — pure reinforcement, no spoiler.
-    return {
-        "text": f"Which letter is “{NATO_ALPHABET[letter]}” {EMOJI[letter]}?",
-        "inline": f"Letter for “{NATO_ALPHABET[letter]}” {EMOJI[letter]}?",
-        "answers": [letter],
-        "reveal": _reveal(letter),
-    }
-
-
 def _q_multiple_choice(letter):
     options = [letter]
     while len(options) < 4:
@@ -135,11 +125,6 @@ PACK = {
             "type": "quiz", "key": "alphabet-letter-word",
             "name": "Letter → Word", "desc": "A → “Alfa” — the classic drill",
             "ids": LETTERS, "make_question": _q_letter_to_word, "label": _label,
-        },
-        {
-            "type": "quiz", "key": "alphabet-word-letter",
-            "name": "Word → Letter", "desc": "“Alfa” 👏 → A — reverse direction",
-            "ids": LETTERS, "make_question": _q_word_to_letter, "label": _label,
         },
         {
             "type": "quiz", "key": "alphabet-mc",
