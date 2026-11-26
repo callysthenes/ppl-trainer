@@ -1,0 +1,7 @@
+# Local game state / personal bests — not shared
+*scores.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
