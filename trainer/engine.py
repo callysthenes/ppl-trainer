@@ -195,8 +195,9 @@ class Trainer:
        is mastered — then everything becomes mixed review.
     """
 
-    def __init__(self, ids):
+    def __init__(self, ids, mastered_at=MASTERED_AT):
         self.focus = list(ids)
+        self.mastered_at = mastered_at
         self.stats = {i: {"asked": 0, "right": 0} for i in self.focus}
         self.consecutive = {i: 0 for i in self.focus}
         self.streak = 0
@@ -205,7 +206,7 @@ class Trainer:
         self.celebrated = False
 
     def mastered(self, item_id):
-        return self.consecutive[item_id] >= MASTERED_AT
+        return self.consecutive[item_id] >= self.mastered_at
 
     def mastered_count(self):
         return sum(1 for i in self.focus if self.mastered(i))
@@ -223,7 +224,7 @@ class Trainer:
             weights = []
             for i in unmastered:
                 wrong = self.stats[i]["asked"] - self.stats[i]["right"]
-                needs = MASTERED_AT - self.consecutive[i]
+                needs = self.mastered_at - self.consecutive[i]
                 weights.append(1 + 5 * wrong + 3 * needs)
             return random.choices(unmastered, weights=weights, k=1)[0]
 
@@ -293,7 +294,11 @@ def feedback(ok, q, just_mastered=False):
         if q.get("last_raw"):
             print(f"{S.red}✘ You said “{q['last_raw'].strip()}”.{S.reset}", end=" ")
         print(f"{S.red}Correct answer:{S.reset} {q['reveal']}")
-    time.sleep(1.0 if ok else 2.0)
+    if q.get("pause_after"):
+        # bank questions carry explanations worth reading — no auto-skip
+        input(f"{S.dim}Press Enter for the next question…{S.reset}")
+    else:
+        time.sleep(1.0 if ok else 2.0)
 
 
 # ---------------------------------------------------------------- game loops
@@ -306,7 +311,8 @@ def _next_question(game, trainer):
 
 
 def run_quiz(game, timed=False):
-    trainer = Trainer(game.get("ids", []))
+    trainer = Trainer(game.get("ids", []),
+                      mastered_at=game.get("mastered_at", MASTERED_AT))
     clear()
     header(f"{game['name']}", game.get("desc", ""))
     print(highscore_line(game["key"]))
@@ -329,6 +335,8 @@ def run_quiz(game, timed=False):
             print(status_line(trainer))
 
         item_id, q = _next_question(game, trainer)
+        if q is None:              # sequential generator ran out (exam mode)
+            break
         if timed and item_id == last_id:
             item_id, q = _next_question(game, trainer)
         last_id = item_id

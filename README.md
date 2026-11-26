@@ -20,6 +20,25 @@ python3 ppl_trainer.py
 | 🅰️ Aviation Alphabet | ICAO/NATO phonetic alphabet — typing drill, time attack, flashcards |
 | 🚦 Air Law Essentials | light gun signals, squawk codes, semi-circular rule, VMC minima |
 | 🌡️ Conversions: Spain ↔ USA | ft/m, NM/km, °C/°F, hPa/inHg, kt/km/h, kg/lb, L/gal — endless generated drills with tolerance for mental-math shortcuts |
+| 📚 EASA Question Banks | real exam-style questions extracted from your own books — local files only, see [banks/README.md](banks/README.md) |
+
+## Question banks from your own books
+
+The 📚 pack plays question banks found in `banks/*.json` (gitignored —
+copyrighted content stays on your machine). Two games per bank: a mastery
+drill and an exam-style run through every question in book order, both
+showing the book's explanation after each answer.
+
+Extract draft banks from the Pooleys *"Questions, Answers & Explanations"*
+series:
+
+```bash
+python3 tools/extract_banks.py "<book.pdf>" <key> "<Title>"
+```
+
+Extraction is heuristic (the PDFs are scanned with imperfect OCR), so
+review the drafts before relying on them — or write bank files by hand
+in the format documented in [banks/README.md](banks/README.md).
 
 High scores are saved to `ppl_trainer_scores.json` (keyed per game).
 

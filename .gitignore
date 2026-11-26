@@ -1,6 +1,10 @@
 # Local game state / personal bests — not shared
 *scores.json
 
+# Extracted question banks: personal study material from copyrighted
+# books — keep them out of the public repo (see banks/README.md)
+banks/*.json
+
 # Python
 __pycache__/
 *.py[cod]
