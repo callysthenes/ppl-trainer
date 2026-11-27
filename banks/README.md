@@ -33,6 +33,11 @@ Each `*.json` file:
 }
 ```
 
+**Bilingual banks**: add optional Spanish fields — `q_es`, `choices_es`
+(4 items, same order as `choices`) and `explanation_es`. When every
+question in a bank carries them, the pack automatically creates a
+Spanish set of games alongside the English ones (see `banks/agk.json`).
+
 Structure is validated on load — broken entries are skipped silently.
 
 ## Generating more banks from your own PDFs

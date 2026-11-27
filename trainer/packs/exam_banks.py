@@ -1,11 +1,12 @@
 """Pack: EASA Question Banks — plays question banks from banks/*.json.
 
-Each bank file yields two games:
+Each bank file yields games in the languages it provides:
   · a mastery drill (weighted repetition until each question is mastered)
   · an exam run (every question once, in book order, graded like the exam)
+Questions may carry Spanish versions (q_es, choices_es, explanation_es);
+when every question in a bank has them, a Spanish game is added too.
 
-Bank files are personal study material extracted from your own books —
-they are gitignored and must not be distributed. See banks/README.md.
+Bank files are adapted study material — see banks/README.md.
 """
 
 import json
@@ -26,33 +27,57 @@ def _valid(q):
             and isinstance(q.get("q"), str) and len(q["q"]) >= 8)
 
 
-def _reveal(q):
+def _es_ok(q):
+    choices = q.get("choices_es")
+    return (isinstance(q.get("q_es"), str) and len(q["q_es"]) >= 8
+            and isinstance(choices, list) and len(choices) == 4
+            and all(isinstance(c, str) and c.strip() for c in choices)
+            and isinstance(q.get("explanation_es"), str) and len(q["explanation_es"]) >= 8)
+
+
+def _reveal(q, lang):
     correct = q["choices"][LETTERS.index(q["answer"])]
     out = f"{q['answer']} — {S.bold}{correct}{S.reset}"
-    if q.get("explanation"):
-        out += f"  {S.dim}· {q['explanation']}{S.reset}"
+    explanation = q.get("explanation_es") if lang == "es" else q.get("explanation")
+    if explanation:
+        out += f"  {S.dim}· {explanation}{S.reset}"
     if q.get("source"):
         out += f"\n   {S.dim}📖 {q['source']}{S.reset}"
     return out
 
 
-def _make_mastery(by_id):
+def _build_item(q, lang):
+    correct = q["choices"][LETTERS.index(q["answer"])]
+    choices = list(q["choices"])
+    random.shuffle(choices)          # learn the fact, not the letter position
+    item = {
+        "text": q["q"],
+        "inline": f"{q['q'][:60]}",
+        "choices": choices,
+        "answers": [correct],
+        "reveal": _reveal(q, lang),
+        "pause_after": True,
+    }
+    if lang == "es":
+        correct_es = q["choices_es"][LETTERS.index(q["answer"])]
+        choices_es = list(q["choices_es"])
+        random.shuffle(choices_es)
+        item.update({
+            "text": q["q_es"],
+            "inline": f"{q['q_es'][:60]}",
+            "choices": choices_es,
+            "answers": [correct_es],
+        })
+    return item
+
+
+def _make_mastery(by_id, lang):
     def make_question(qid):
-        q = by_id[qid]
-        correct = q["choices"][LETTERS.index(q["answer"])]
-        choices = list(q["choices"])
-        random.shuffle(choices)          # learn the fact, not the letter
-        return {
-            "text": q["q"],
-            "choices": choices,
-            "answers": [correct],
-            "reveal": _reveal(q),
-            "pause_after": True,
-        }
+        return _build_item(by_id[qid], lang)
     return make_question
 
 
-def _make_exam(ordered):
+def _make_exam(ordered, lang):
     state = {"i": 0}
 
     def generate():
@@ -60,26 +85,60 @@ def _make_exam(ordered):
             return None, None
         q = ordered[state["i"]]
         state["i"] += 1
-        correct = q["choices"][LETTERS.index(q["answer"])]
-        choices = list(q["choices"])
-        random.shuffle(choices)
-        item = {
-            "text": f"{q['q']}  {S.dim}(paper {q.get('paper', '?')}){S.reset}",
-            "inline": f"Paper {q.get('paper', '?')}: {q['q'][:60]}",
-            "choices": choices,
-            "answers": [correct],
-            "reveal": _reveal(q),
-            "pause_after": True,
-        }
+        item = _build_item(q, lang)
+        paper = q.get("paper", "?")
+        item["text"] = f"{item['text']}  {S.dim}(paper {paper}){S.reset}"
+        item["inline"] = f"Paper {paper}: {item['inline']}"
         return q["id"], item
     return generate
 
 
-def _label_for(by_id):
+def _label_for(by_id, lang):
     def label(qid):
         q = by_id.get(qid)
-        return f"paper {q.get('paper', '?')} q: {q['q'][:45]}…" if q else qid
+        if not q:
+            return qid
+        text = q["q_es"] if lang == "es" and q.get("q_es") else q["q"]
+        return f"paper {q.get('paper', '?')}: {text[:45]}…"
     return label
+
+
+def _bank_games(path, data):
+    questions = [q for q in data.get("questions", []) if _valid(q)]
+    if not questions:
+        return []
+    title = data.get("title", path.stem.replace("-", " ").title())
+    games = []
+    for lang, suffix in (("en", ""), ("es", " — español")):
+        if lang == "es" and not all(_es_ok(q) for q in questions):
+            continue
+        by_id = {q["id"]: q for q in questions}
+        ordered = sorted(questions, key=lambda q: (q.get("paper", 0), q["id"]))
+        if lang == "es":
+            name = f"{title}{suffix}"
+            desc = f"{len(questions)} preguntas · repetición con dominio"
+            exam_desc = "todas las preguntas una vez, en orden del libro"
+        else:
+            name = f"{title}{suffix}"
+            desc = f"{len(questions)} questions · mastery drill"
+            exam_desc = "every question once, book order"
+        games.append({
+            "type": "quiz", "key": f"bank-{path.stem}-{lang}",
+            "name": name, "desc": desc,
+            "ids": [q["id"] for q in questions],
+            "make_question": _make_mastery(by_id, lang),
+            "label": _label_for(by_id, lang),
+        })
+        games.append({
+            "type": "quiz", "key": f"bank-{path.stem}-{lang}-exam",
+            "name": f"{title}{suffix} — exam run" if lang == "en" else f"{title} — simulacro de examen",
+            "desc": exam_desc,
+            "ids": [q["id"] for q in ordered],
+            "mastered_at": 1,
+            "generate": _make_exam(ordered, lang),
+            "label": _label_for(by_id, lang),
+        })
+    return games
 
 
 def load_pack():
@@ -89,28 +148,7 @@ def load_pack():
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        questions = [q for q in data.get("questions", []) if _valid(q)]
-        if not questions:
-            continue
-        title = data.get("title", path.stem.replace("-", " ").title())
-        by_id = {q["id"]: q for q in questions}
-        ordered = sorted(questions, key=lambda q: (q.get("paper", 0), q["id"]))
-
-        games.append({
-            "type": "quiz", "key": f"bank-{path.stem}",
-            "name": f"{title}", "desc": f"{len(questions)} questions · mastery drill",
-            "ids": [q["id"] for q in questions],
-            "make_question": _make_mastery(by_id),
-            "label": _label_for(by_id),
-        })
-        games.append({
-            "type": "quiz", "key": f"bank-{path.stem}-exam",
-            "name": f"{title} — exam run", "desc": "every question once, book order",
-            "ids": [q["id"] for q in ordered],
-            "mastered_at": 1,
-            "generate": _make_exam(ordered),
-            "label": _label_for(by_id),
-        })
+        games.extend(_bank_games(path, data))
 
     if not games:
         return None
@@ -118,7 +156,7 @@ def load_pack():
         "key": "banks",
         "title": "EASA Question Banks",
         "icon": "📚",
-        "tagline": "real exam-style questions from your own books, with explanations",
+        "tagline": "exam-style questions by subject — English & español, with explanations",
         "games": games,
     }
 

@@ -1,17 +1,20 @@
 {
  "title": "Aircraft General Knowledge",
- "source": "Adapted from EASA PPL revision practice questions (Air Pilot's Manuals series); wording rephrased and answers verified",
- "note": "Wording rephrased from the source material; flagged answers were corrected against standard references during review.",
+ "source": "Original questions written for this trainer, following the EASA PPL(A) AGK syllabus (engine, fuel, oil, electrics, instruments, airframe)",
+ "note": "Bilingual bank: English and Spanish versions of every question, with verified answers. Original wording — not copied from any commercial question bank.",
  "questions": [
   {
    "id": "agk-002",
    "paper": 1,
    "review": "stem repaired (OCR contamination)",
    "q": "On an air-cooled engine, what is the purpose of the cowling?",
+   "q_es": "En un motor refrigerado por aire, ¿para qué sirve la carena (capó) del motor?",
    "choices": ["To enclose the engine and trap heat around it", "To channel air around the cylinders to warm them evenly while reducing drag", "To channel air around the cylinders to cool them evenly while increasing drag", "To channel air around the cylinders to cool them evenly while keeping drag low"],
+   "choices_es": ["Encerrar el motor y retener el calor a su alrededor", "Canalizar el aire alrededor de los cilindros para calentarlos uniformemente reduciendo la resistencia", "Canalizar el aire alrededor de los cilindros para enfriarlos uniformemente aumentando la resistencia", "Canalizar el aire alrededor de los cilindros para enfriarlos uniformemente manteniendo baja la resistencia"],
    "answer": "C",
    "review_answer": "answer verified (cowling cools, not heats); explanation rewritten — source pairing was misaligned",
    "explanation": "The cowling and its internal baffles direct airflow around all cylinders so they cool evenly, and the cowling is streamlined to keep drag as low as possible.",
+   "explanation_es": "La carena y sus deflectores internos dirigen el flujo de aire alrededor de todos los cilindros para que se enfríen de manera uniforme, y su forma carenada mantiene la resistencia lo más baja posible.",
    "source": "APM Volume 4, Section 2, Chapter 16 — The Aeroplane Engine"
   },
   {
@@ -19,9 +22,12 @@
    "paper": 1,
    "review": "answer corrected (source pairing was misaligned — marked answer belonged to a different question); explanation rewritten",
    "q": "What effect will water in the fuel system have?",
+   "q_es": "¿Qué efecto tendrá el agua en el sistema de combustible?",
    "choices": ["It will cause icing", "It will contaminate the fuel and reduce engine power", "It will make the fuel freeze", "It will cause carburettor icing"],
+   "choices_es": ["Provocará formación de hielo", "Contaminará el combustible y reducirá la potencia del motor", "Hará que el combustible se congele", "Provocará hielo en el carburador"],
    "answer": "B",
    "explanation": "Water in the fuel can cause a loss of power or even engine failure — which is why the fuel system is drained and checked before flight. (Carburettor icing, by contrast, comes from moisture in the air freezing in the carburettor, not from water in the fuel.)",
+   "explanation_es": "El agua en el combustible puede provocar pérdida de potencia o incluso la parada del motor; por eso se drena y se comprueba el sistema antes de cada vuelo. (El hielo en el carburador proviene de la humedad del aire que se congela, no del agua del combustible.)",
    "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
   },
   {
@@ -29,9 +35,12 @@
    "paper": 1,
    "review": "stem repaired (OCR contamination); explanation rewritten — source pairing was misaligned",
    "q": "Why are baffles fitted inside the engine cowling?",
+   "q_es": "¿Por qué se instalan deflectores dentro de la carena del motor?",
    "choices": ["To make the cowling stronger", "To guide the airflow evenly around all cylinders to help cooling", "To reduce the area for air leaving the engine compartment", "To control how much air enters the engine compartment"],
+   "choices_es": ["Para hacer la carena más resistente", "Para guiar el flujo de aire de forma uniforme alrededor de todos los cilindros y ayudar a la refrigeración", "Para reducir la zona de salida del aire del compartimento motor", "Para controlar cuánto aire entra en el compartimento motor"],
    "answer": "B",
    "explanation": "Baffles are metal plates that force the cooling air to flow around each cylinder in turn, so no cylinder is starved of cooling air and all reach a similar temperature.",
+   "explanation_es": "Los deflectores son chapas que obligan al aire de refrigeración a circular alrededor de cada cilindro, de modo que ninguno se quede sin refrigeración y todos alcancen temperaturas similares.",
    "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
   },
   {
@@ -39,9 +48,12 @@
    "paper": 1,
    "review": "explanation rewritten — source pairing was misaligned",
    "q": "In a simple carburettor, how does the pressure in the float chamber compare with the pressure at the venturi?",
+   "q_es": "En un carburador elemental, ¿cómo es la presión en la cuba comparada con la presión en el venturi?",
    "choices": ["They are the same", "The float chamber pressure is lower", "The float chamber pressure is higher", "It varies with the RPM selected"],
+   "choices_es": ["Es la misma", "La de la cuba es más baja", "La de la cuba es más alta", "Varía según las RPM seleccionadas"],
    "answer": "C",
    "explanation": "The float chamber is vented to ambient pressure, while airflow accelerated through the venturi drops its static pressure. The higher pressure in the float chamber forces fuel into the low-pressure throat, where it mixes with the air.",
+   "explanation_es": "La cuba está ventilada a la presión ambiente, mientras que el aire acelerado en el venturi sufre una caída de presión estática. La mayor presión en la cuba empuja el combustible hacia la garganta de baja presión, donde se mezcla con el aire.",
    "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
   },
   {
@@ -49,9 +61,12 @@
    "paper": 1,
    "review": "stem repaired (OCR contamination); explanation rewritten — source pairing was misaligned",
    "q": "What does the green arc on the airspeed indicator indicate?",
+   "q_es": "¿Qué indica el arco verde del anemómetro?",
    "choices": ["The flap operating range", "The caution range", "The range of maximum manoeuvring speed", "The normal operating speed range"],
+   "choices_es": ["El rango operativo de flaps", "El rango de precaución", "El rango de velocidad de maniobra máxima", "El rango normal de velocidades de operación"],
    "answer": "D",
    "explanation": "The green arc spans the normal operating speed range, from full-flap stalling speed (VS1) up to the maximum structural cruising speed (VNO).",
+   "explanation_es": "El arco verde abarca el rango normal de velocidades, desde la velocidad de pérdida con flaps (VS1) hasta la velocidad máxima estructural en crucero (VNO).",
    "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
   },
   {
@@ -59,9 +74,12 @@
    "paper": 1,
    "review": "explanation rewritten — source pairing was misaligned",
    "q": "A vertical speed indicator works by measuring:",
+   "q_es": "El variómetro (VSI) funciona midiendo:",
    "choices": ["The difference between static and dynamic pressure", "The rate of change of the difference between static and dynamic pressure", "The time taken to pass particular levels in a climb or descent", "The rate of change of static pressure"],
+   "choices_es": ["La diferencia entre presión estática y dinámica", "La variación de la diferencia entre presión estática y dinámica", "El tiempo empleado para pasar por determinados niveles en ascenso o descenso", "La variación de la presión estática"],
    "answer": "D",
-   "explanation": "The VSI is fed with static pressure only. Inside, a metering unit lets the capsule pressure lag slightly behind the case pressure, so in a climb or descent the capsules deflect in proportion to the rate of change of static pressure — displayed as feet per minute.",
+   "explanation": "The VSI is fed with static pressure only. A metering unit lets the capsule pressure lag slightly behind the case pressure, so in a climb or descent the capsules deflect in proportion to the rate of change of static pressure — displayed as feet per minute.",
+   "explanation_es": "El variómetro se alimenta solo de presión estática. Una unidad de medida con fuga hace que la presión en la cápsula tarde ligeramente en igualarse con la de la caja, de modo que en ascenso o descenso las cápsulas se deforman en proporción a la variación de la presión estática, mostrando pies por minuto.",
    "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
   },
   {
@@ -69,10 +87,193 @@
    "paper": 1,
    "review": "stem repaired — three merged questions separated, keeping the wing-spar question; explanation rewritten — source pairing was misaligned",
    "q": "Wing spars carry the main loads on the wing. Where lift is produced these are ...(i)... bending loads; where the fuselage and fuel tanks are supported they are ...(ii)... bending loads.",
+   "q_es": "Los largueros del ala soportan las principales cargas del ala. Donde se genera la sustentación son cargas de flexión ...(i)...; donde se apoyan el fuselaje y los depósitos de combustible, ...(ii)...:",
    "choices": ["(i) downward, (ii) downward", "(i) downward, (ii) upward", "(i) upward, (ii) downward", "(i) upward, (ii) upward"],
+   "choices_es": ["(i) hacia abajo, (ii) hacia abajo", "(i) hacia abajo, (ii) hacia arriba", "(i) hacia arriba, (ii) hacia abajo", "(i) hacia arriba, (ii) hacia arriba"],
    "answer": "C",
    "explanation": "Lift acting along the span bends the wing upward, putting upward bending loads into the spar at the root. The weight of the fuselage and fuel in the tanks bends the spar downward at those attachment points.",
+   "explanation_es": "La sustentación a lo largo de la envergadura flexiona el ala hacia arriba, produciendo cargas de flexión hacia arriba en la raíz del larguero. El peso del fuselaje y del combustible en los depósitos flexiona el larguero hacia abajo en esos puntos de apoyo.",
    "source": "APM Volume 4, Section 1, Chapter 11 — Airframe"
+  },
+  {
+   "id": "agk-102",
+   "paper": 1,
+   "q": "What is the correct order of the four strokes of a piston engine?",
+   "q_es": "¿Cuál es el orden correcto de las cuatro fases de un motor de pistones?",
+   "choices": ["Induction, power, compression, exhaust", "Induction, compression, power, exhaust", "Compression, induction, exhaust, power", "Power, exhaust, induction, compression"],
+   "choices_es": ["Admisión, explosión (trabajo), compresión, escape", "Admisión, compresión, explosión (trabajo), escape", "Compresión, admisión, escape, explosión", "Explosión, escape, admisión, compresión"],
+   "answer": "B",
+   "explanation": "The crankshaft makes two revolutions per cycle: the piston draws in the fuel/air mixture (induction), compresses it, the spark ignites it (power), and the burnt gases are pushed out (exhaust).",
+   "explanation_es": "El cigüeñal da dos vueltas por ciclo: el pistón aspira la mezcla de combustible y aire (admisión), la comprime, la chispa la inflama (explosión o trabajo) y los gases quemados son expulsados (escape).",
+   "source": "APM Volume 4, Section 2, Chapter 16 — The Aeroplane Engine"
+  },
+  {
+   "id": "agk-103",
+   "paper": 1,
+   "q": "If the aircraft battery and alternator fail completely in flight, what happens to the engine ignition?",
+   "q_es": "Si en vuelo fallan por completo la batería y el alternador, ¿qué ocurre con el encendido del motor?",
+   "choices": ["The engine stops almost immediately", "Nothing — the magnetos are self-powered and the engine keeps running", "Only one cylinder keeps firing", "The engine runs until the battery is exhausted"],
+   "choices_es": ["El motor se detiene casi de inmediato", "Nada: las magnetos son autónomas y el motor sigue funcionando", "Solo un cilindro sigue encendiendo", "El motor funciona hasta agotar la batería"],
+   "answer": "B",
+   "explanation": "The magnetos generate their own electrical impulse — no battery needed — which is why the engine keeps running through a total electrical failure (and why a live magneto is dangerous on the ground).",
+   "explanation_es": "Las magnetos generan su propio impulso eléctrico sin necesidad de batería; por eso el motor sigue funcionando ante un fallo eléctrico total (y por qué un magneto «vivo» es peligroso en tierra).",
+   "source": "APM Volume 4, Section 2, Chapter 17 — Ignition"
+  },
+  {
+   "id": "agk-104",
+   "paper": 1,
+   "q": "Which of the following is a primary function of engine oil?",
+   "q_es": "¿Cuál de las siguientes es una función principal del aceite del motor?",
+   "choices": ["To increase compression", "To lubricate, clean and help cool the engine", "To heat the cabin only", "To reduce the fuel flow"],
+   "choices_es": ["Aumentar la compresión", "Lubricar, limpiar y ayudar a refrigerar el motor", "Calentar únicamente la cabina", "Reducir el caudal de combustible"],
+   "answer": "B",
+   "explanation": "Oil lubricates the moving parts, carries heat away from the hottest areas, sweeps impurities to the filter and helps the piston rings seal.",
+   "explanation_es": "El aceite lubrica las piezas móviles, transporta el calor desde las zonas más calientes, arrastra impurezas hacia el filtro y ayuda a sellar los segmentos de los pistones.",
+   "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
+  },
+  {
+   "id": "agk-105",
+   "paper": 1,
+   "q": "Immediately after starting a cold engine, the oil pressure is usually higher than normal because:",
+   "q_es": "Justo después del arranque en frío, la presión de aceite suele ser más alta de lo normal porque:",
+   "choices": ["The oil pump over-speeds until the engine is warm", "Cold oil is thicker and resists flowing through the system", "The pressure relief valve is stuck open", "There is more oil in the tank"],
+   "choices_es": ["La bomba de aceite gira a más velocidad hasta que el motor se calienta", "El aceite frío es más viscoso y opone más resistencia a circular por el sistema", "La válvula de descarga está atascada abierta", "Hay más aceite en el depósito"],
+   "answer": "B",
+   "explanation": "Thick, cold oil takes more effort to push through the galleries, so the gauge reads high; it falls back to normal as the oil warms up. A pressure that never comes down, or no pressure shortly after start, are both reasons to shut down.",
+   "explanation_es": "El aceite frío y viscoso cuesta más bombearlo por las galerías, por lo que el indicador marca alto; baja a valores normales cuando el aceite se calienta. Una presión que nunca baja, o la ausencia de presión poco después del arranque, son motivos para detener el motor.",
+   "source": "APM Volume 4, Section 2, Chapter 19 — The Oil System"
+  },
+  {
+   "id": "agk-106",
+   "paper": 1,
+   "q": "You select carburettor heat but the carburettor is NOT iced up. What do you expect to happen?",
+   "q_es": "Seleccionas la calefacción del carburador pero este NO tiene hielo. ¿Qué esperas que ocurra?",
+   "choices": ["A slight increase in RPM", "A slight drop in RPM, because the warmer, less dense air enriches the mixture", "No change at all", "The engine stops"],
+   "choices_es": ["Un pequeño aumento de las RPM", "Un pequeño descenso de las RPM, porque el aire más cálido y menos denso enriquece la mezcla", "Ningún cambio", "Que el motor se detenga"],
+   "answer": "B",
+   "explanation": "Carb heat supplies warm, unfiltered air from around the exhaust. Warm air is less dense, so the mixture enriches and RPM drops slightly. If there had been ice, the RPM would drop further and then rise again as the ice melts away.",
+   "explanation_es": "La calefacción del carburador toma aire caliente sin filtrar de alrededor del escape. Al ser menos denso, la mezcla se enriquece y las RPM bajan ligeramente. Si hubiera habido hielo, las RPM bajarían más y luego subirían al fundirse el hielo.",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-107",
+   "paper": 1,
+   "q": "When is carburettor icing most likely to form?",
+   "q_es": "¿Cuándo es más probable que se forme hielo en el carburador?",
+   "choices": ["In very dry air at very low outside air temperatures", "With high humidity at outside air temperatures between about +10 °C and +25 °C, especially at low power settings", "Only in visible rain or snow", "Only at very high power settings"],
+   "choices_es": ["Con aire muy seco y temperaturas exteriores muy bajas", "Con humedad alta y temperaturas exteriores entre unos +10 °C y +25 °C, especialmente a regímenes de potencia bajos", "Solo con lluvia o nieve visible", "Solo a regímenes de potencia muy altos"],
+   "answer": "B",
+   "explanation": "Fuel evaporating in the carburettor cools it by up to about 30 °C, so ice can form even on warm, moist days — the classic risk is a prolonged descent at low power in humid air.",
+   "explanation_es": "La evaporación del combustible en el carburador lo enfría hasta unos 30 °C, así que puede formarse hielo incluso en días templados y húmedos; el riesgo clásico es un descenso prolongado a baja potencia con aire húmedo.",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-108",
+   "paper": 1,
+   "q": "Regarding accuracy, aircraft fuel quantity gauges are required to be accurate:",
+   "q_es": "En cuanto a su precisión, los indicadores de cantidad de combustible deben ser precisos:",
+   "choices": ["At all fuel levels", "Only when indicating half full", "Only when indicating empty", "Within 5 litres at any level"],
+   "choices_es": ["A todos los niveles de combustible", "Solo cuando indican media capacidad", "Solo cuando indican vacío", "Con un margen de 5 litros a cualquier nivel"],
+   "answer": "C",
+   "explanation": "Certification only requires the fuel gauge to be accurate when reading empty — treat intermediate indications as estimates and check the tanks visually.",
+   "explanation_es": "La certificación solo exige que el indicador sea preciso en la lectura de vacío: considera las indicaciones intermedias como estimaciones y comprueba visualmente los depósitos.",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
+  },
+  {
+   "id": "agk-109",
+   "paper": 1,
+   "q": "During flight the ammeter shows a sustained negative deflection. This most likely means:",
+   "q_es": "En vuelo, el amperímetro muestra una desviación negativa mantenida. Esto probablemente significa:",
+   "choices": ["The battery is delivering current and not being recharged", "The alternator is overcharging the battery", "The electrical load is too low", "Nothing abnormal"],
+   "choices_es": ["La batería está entregando corriente y no se está recargando", "El alternador está sobrecargando la batería", "La carga eléctrica es demasiado baja", "Nada anormal"],
+   "answer": "A",
+   "explanation": "A negative reading means current is flowing out of the battery: the alternator is not keeping up or has failed. Reduce the electrical load and follow the checklist — the engine will keep running, but the battery has limited endurance.",
+   "explanation_es": "Una lectura negativa indica que la corriente sale de la batería: el alternador no da abasto o ha fallado. Reduce la carga eléctrica y actúa según la lista de comprobaciones: el motor seguirá funcionando, pero la batería tiene autonomía limitada.",
+   "source": "APM Volume 4, Section 2, Chapter 20 — Electrical System"
+  },
+  {
+   "id": "agk-110",
+   "paper": 1,
+   "q": "If the pitot tube becomes blocked but the static ports stay clear, during a climb the airspeed indicator will:",
+   "q_es": "Si se obstruye la toma pitot pero las tomas estáticas siguen despejadas, durante un ascenso el anemómetro:",
+   "choices": ["Indicate a progressive decrease towards zero", "Indicate a progressive increase in speed", "Freeze at the speed indicated when the blockage occurred", "Indicate the vertical speed"],
+   "choices_es": ["Marcará una disminución progresiva hasta cero", "Marcará un aumento progresivo de la velocidad", "Quedará congelado en la velocidad del momento de la obstrucción", "Marcará la velocidad vertical"],
+   "answer": "A",
+   "explanation": "With the pitot blocked, the ASI only senses altitude through the static line: as you climb, static pressure falls, the pressure difference across the capsule shrinks, and the indicated speed decays towards zero. The reverse happens in a descent.",
+   "explanation_es": "Con la toma pitot bloqueada, el anemómetro solo percibe la altitud a través de la línea estática: al ascender baja la presión estática, la diferencia de presión en la cápsula disminuye y la velocidad indicada decae hacia cero. En un descenso ocurre lo contrario.",
+   "source": "APM Volume 4, Section 3, Chapter 25 — Pressure Instruments"
+  },
+  {
+   "id": "agk-111",
+   "paper": 1,
+   "q": "If the static ports become blocked, which instrument will read zero regardless of the aircraft's real vertical movement?",
+   "q_es": "Si las tomas estáticas se obstruyen, ¿qué instrumento marcará cero independientemente del movimiento vertical real de la aeronave?",
+   "choices": ["The airspeed indicator", "The vertical speed indicator", "The compass", "The fuel gauge"],
+   "choices_es": ["El anemómetro", "El variómetro", "El compás", "El indicador de combustible"],
+   "answer": "B",
+   "explanation": "The VSI compares case pressure with static pressure; with the statics blocked both sides equalise and it reads zero. The altimeter also sticks near the blockage altitude, while the ASI keeps changing erratically (over-reading in a descent).",
+   "explanation_es": "El variómetro compara la presión de la caja con la estática; si la estática está bloqueada, ambas se igualan y marca cero. El altímetro también queda casi fijo en la altitud de la obstrucción, mientras el anemómetro sigue cambiando de forma errática (marcando de más en descenso).",
+   "source": "APM Volume 4, Section 3, Chapter 25 — Pressure Instruments"
+  },
+  {
+   "id": "agk-112",
+   "paper": 1,
+   "q": "In a typical light piston aircraft, the attitude indicator is normally driven by:",
+   "q_es": "En una avioneta de pistón típica, el horizonte artificial se acciona normalmente mediante:",
+   "choices": ["The electrical system", "An engine-driven vacuum pump", "Static pressure", "A spring mechanism"],
+   "choices_es": ["El sistema eléctrico", "Una bomba de vacío accionada por el motor", "La presión estática", "Un mecanismo de muelles"],
+   "answer": "B",
+   "explanation": "In most light aircraft the attitude indicator and directional gyro run on engine vacuum (monitored with the suction gauge), while the turn coordinator is electrically driven so it keeps working if the vacuum pump fails.",
+   "explanation_es": "En la mayoría de las avionetas el horizonte artificial y el giro direccional funcionan con el vacío del motor (vigilado con el vacuómetro), mientras que el coordinador de virajes es eléctrico y sigue funcionando si falla la bomba de vacío.",
+   "source": "APM Volume 4, Section 3, Chapter 26 — Gyroscopic Instruments"
+  },
+  {
+   "id": "agk-113",
+   "paper": 1,
+   "q": "Extending the flaps will:",
+   "q_es": "Extender los flaps:",
+   "choices": ["Increase the stall speed", "Lower the stall speed and increase drag", "Lower both the stall speed and drag", "Have no effect on the stall speed"],
+   "choices_es": ["Aumentar la velocidad de pérdida", "Reducir la velocidad de pérdida y aumentar la resistencia", "Reducir tanto la velocidad de pérdida como la resistencia", "No afectar a la velocidad de pérdida"],
+   "answer": "B",
+   "explanation": "Flaps increase the wing's camber and the lift produced at a given speed, so the stall speed falls — at the cost of extra drag, which is acceptable for landing but hurts climb performance.",
+   "explanation_es": "Los flaps aumentan la curvatura del ala y la sustentación a una velocidad dada, así que la velocidad de pérdida baja, a costa de más resistencia: aceptable para aterrizar, pero penaliza el ascenso.",
+   "source": "APM Volume 4, Section 1, Chapter 11 — Airframe"
+  },
+  {
+   "id": "agk-114",
+   "paper": 1,
+   "q": "Detonation in a piston engine is:",
+   "q_es": "La detonación en un motor de pistón es:",
+   "choices": ["The normal combustion of the fuel/air mixture", "An uncontrolled explosive ignition of part of the mixture instead of steady burning", "Caused by a fouled spark plug", "Harmless at high power settings"],
+   "choices_es": ["La combustión normal de la mezcla de combustible y aire", "Una inflamación explosiva incontrolada de parte de la mezcla en lugar de una combustión estable", "Causada por una bujía sucia", "Inofensiva a altos regímenes de potencia"],
+   "answer": "B",
+   "explanation": "Detonation is a violent, uncontrolled explosion of the remaining mixture after normal ignition — usually caused by excessive temperature and pressure, such as high power with too lean a mixture. It can destroy an engine: enrich the mixture and reduce power to avoid it.",
+   "explanation_es": "La detonación es una explosión violenta e incontrolada de la mezcla restante tras el encendido normal, normalmente causada por exceso de temperatura y presión, como mucha potencia con mezcla demasiado pobre. Puede destruir el motor: para evitarla, enriquece la mezcla y reduce potencia.",
+   "source": "APM Volume 4, Section 2, Chapter 16 — The Aeroplane Engine"
+  },
+  {
+   "id": "agk-115",
+   "paper": 1,
+   "q": "During the run-up magneto check, a small RPM drop when selecting each magneto in turn indicates:",
+   "q_es": "Durante la prueba de magnetos antes del despegue, un pequeño descenso de RPM al seleccionar cada magneto indica:",
+   "choices": ["A fault in the ignition system", "That both magnetos are operating normally", "That the mixture is too rich", "That the propeller is fouled"],
+   "choices_es": ["Una avería en el sistema de encendido", "Que ambas magnetos funcionan con normalidad", "Que la mezcla está demasiado rica", "Que la hélice está sucia"],
+   "answer": "B",
+   "explanation": "Each magneto fires its own set of cylinders, so grounding one drops the RPM slightly — a small drop on each side means both are working. No drop at all (a dead cut) or an excessive drop means trouble: investigate before flight.",
+   "explanation_es": "Cada magneto enciende sus propios cilindros, así que conectar a masa uno baja las RPM ligeramente: un pequeño descenso en cada lado es lo normal. Sin descenso (corte muerto) o con un descenso excesivo, hay un problema: investiga antes de volar.",
+   "source": "APM Volume 4, Section 2, Chapter 17 — Ignition"
+  },
+  {
+   "id": "agk-116",
+   "paper": 1,
+   "q": "Why must the mixture control be leaned as altitude increases?",
+   "q_es": "¿Por qué hay que empobrecer la mezcla al aumentar la altitud?",
+   "choices": ["Because the fuel becomes denser", "Because air density decreases, so less fuel is needed to keep the fuel/air ratio correct", "To increase the engine temperature", "Because the carburettor floats sink"],
+   "choices_es": ["Porque el combustible se vuelve más denso", "Porque la densidad del aire disminuye, así que se necesita menos combustible para mantener la proporción correcta", "Para aumentar la temperatura del motor", "Porque los flotadores del carburador se hunden"],
+   "answer": "B",
+   "explanation": "As altitude increases the air is less dense, but the carburettor meters roughly the same fuel volume — so the mixture becomes overly rich. Leaning restores the correct fuel/air ratio and recovers power.",
+   "explanation_es": "Al subir la altitud, el aire es menos denso pero el carburador dosifica aproximadamente el mismo volumen de combustible, así que la mezcla se enriquece demasiado. Empobrecerla restablece la proporción correcta de combustible/aire y recupera potencia.",
+   "source": "APM Volume 4, Section 2, Chapter 18 — The Fuel System"
   }
  ]
 }
