@@ -1,6 +1,10 @@
 # Local game state / personal bests — not shared
 *scores.json
 
+# Scraped/extracted banks from your own accounts: personal offline study
+# material from copyrighted sources — never commit these
+banks/private/
+
 # Python
 __pycache__/
 *.py[cod]

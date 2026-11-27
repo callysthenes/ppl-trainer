@@ -50,12 +50,14 @@ def _build_item(q, lang):
     correct = q["choices"][LETTERS.index(q["answer"])]
     choices = list(q["choices"])
     random.shuffle(choices)          # learn the fact, not the letter position
+    missed = bool(q.get("user_failed"))
     item = {
-        "text": q["q"],
+        "text": (f"⚠️ {q['q']}" if missed else q["q"]),
         "inline": f"{q['q'][:60]}",
         "choices": choices,
         "answers": [correct],
-        "reveal": _reveal(q, lang),
+        "reveal": _reveal(q, lang) + (f"\n   {S.yellow}⚠ you missed this one in the real test{S.reset}"
+                                      if missed else ""),
         "pause_after": True,
     }
     if lang == "es":
@@ -63,7 +65,7 @@ def _build_item(q, lang):
         choices_es = list(q["choices_es"])
         random.shuffle(choices_es)
         item.update({
-            "text": q["q_es"],
+            "text": (f"⚠️ {q['q_es']}" if missed else q["q_es"]),
             "inline": f"{q['q_es'][:60]}",
             "choices": choices_es,
             "answers": [correct_es],
@@ -142,12 +144,18 @@ def _bank_games(path, data):
 
 
 def load_pack():
+    # public banks live in banks/, personal scraped ones in banks/private/
+    # (gitignored) — both are playable, only the former are ever committed
+    paths = sorted(BANKS_DIR.glob("*.json"))
+    private = sorted((BANKS_DIR / "private").glob("*.json"))
     games = []
-    for path in sorted(BANKS_DIR.glob("*.json")):
+    for path in paths + private:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
+        if not isinstance(data, dict):
+            continue                     # raw dumps etc. are not bank files
         games.extend(_bank_games(path, data))
 
     if not games:
