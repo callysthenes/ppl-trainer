@@ -439,6 +439,9 @@ def finish(trainer, game):
 
 
 def play(game):
+    if game["type"] == "sim":
+        game["run"]()
+        return
     if game["type"] == "flashcards":
         run_flashcards(game["cards"], game)
     elif game["type"] == "timed":
