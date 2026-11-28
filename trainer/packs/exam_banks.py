@@ -105,23 +105,24 @@ def _label_for(by_id, lang):
     return label
 
 
-def _bank_games(path, data):
+def _bank_games(path, data, private=False):
     questions = [q for q in data.get("questions", []) if _valid(q)]
     if not questions:
         return []
     title = data.get("title", path.stem.replace("-", " ").title())
+    tag = " · personal" if private else ""
     games = []
-    for lang, suffix in (("en", ""), ("es", " — español")):
+    for lang, suffix in (("en", " (English)"), ("es", " (Español)")):
         if lang == "es" and not all(_es_ok(q) for q in questions):
             continue
         by_id = {q["id"]: q for q in questions}
         ordered = sorted(questions, key=lambda q: (q.get("paper", 0), q["id"]))
         if lang == "es":
-            name = f"{title}{suffix}"
+            name = f"{title}{suffix}{tag}"
             desc = f"{len(questions)} preguntas · repetición con dominio"
             exam_desc = "todas las preguntas una vez, en orden del libro"
         else:
-            name = f"{title}{suffix}"
+            name = f"{title}{suffix}{tag}"
             desc = f"{len(questions)} questions · mastery drill"
             exam_desc = "every question once, book order"
         games.append({
@@ -131,9 +132,13 @@ def _bank_games(path, data):
             "make_question": _make_mastery(by_id, lang),
             "label": _label_for(by_id, lang),
         })
+        if lang == "es":
+            exam_name = f"{title} — simulacro de examen{tag}"
+        else:
+            exam_name = f"{title} — exam run{tag}"
         games.append({
             "type": "quiz", "key": f"bank-{path.stem}-{lang}-exam",
-            "name": f"{title}{suffix} — exam run" if lang == "en" else f"{title} — simulacro de examen",
+            "name": exam_name,
             "desc": exam_desc,
             "ids": [q["id"] for q in ordered],
             "mastered_at": 1,
@@ -145,18 +150,25 @@ def _bank_games(path, data):
 
 def load_pack():
     # public banks live in banks/, personal scraped ones in banks/private/
-    # (gitignored) — both are playable, only the former are ever committed
-    paths = sorted(BANKS_DIR.glob("*.json"))
+    # (gitignored) — private banks are listed first; only public ones are
+    # ever committed
+    public = sorted(BANKS_DIR.glob("*.json"))
     private = sorted((BANKS_DIR / "private").glob("*.json"))
     games = []
-    for path in paths + private:
+    for private_path in private:
+        try:
+            data = json.loads(private_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if isinstance(data, dict):
+            games.extend(_bank_games(private_path, data, private=True))
+    for path in public:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
-        if not isinstance(data, dict):
-            continue                     # raw dumps etc. are not bank files
-        games.extend(_bank_games(path, data))
+        if isinstance(data, dict):
+            games.extend(_bank_games(path, data))
 
     if not games:
         return None

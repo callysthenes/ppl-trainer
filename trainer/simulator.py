@@ -28,8 +28,9 @@ STALL_DROP = 1.1      # CL lost per degree past critical AoA
 CD0, K_INDUCED = 0.032, 0.055
 KT = 0.592484         # ft/s -> kt
 
-GRID_W, GRID_H = 100, 26
-PLANE_X, PLANE_Y = 50, 11
+GRID_W, GRID_H = 100, 30
+PLANE_X, PLANE_Y = 24, 13       # nose reference for mode 1
+HUD_TOP = GRID_H - 5            # first HUD row (25 with H=30)
 
 # ---------------------------------------------------------------- physics
 
@@ -63,7 +64,7 @@ def step(state, dt):
     if state["v"] > 5:
         dgamma = math.degrees((lift - W * math.cos(g)) / (MASS * state["v"]))
         state["gamma_deg"] += dgamma * dt
-    state["gamma_deg"] = max(-45.0, min(45.0, state["gamma_deg"]))
+    state["gamma_deg"] = max(-30.0, min(30.0, state["gamma_deg"]))
     state["alt"] += state["v"] * math.sin(g) * dt
     state["vs_fpm"] = state["v"] * math.sin(g) * 60
     stalling = state["alpha"] > CL_MAX_AOA
@@ -126,53 +127,74 @@ class Canvas:
         return "\n".join(rows)
 
 
-def draw_vector(c, x0, y0, dx, dy, ch, color, label="", label_color="", label_y_max=None):
-    """Draw an arrow from (x0,y0) in the direction (dx,dy); length = magnitude."""
-    length = math.hypot(dx, dy)
-    if length < 1.5:
-        return
-    xe, ye = x0 + dx, y0 + dy
-    if abs(dx) >= abs(dy):
-        chs, head = "═", "▶" if dx > 0 else "◀"
-    elif dy < 0:
-        chs, head = "║", "▲"
-    else:
-        chs, head = "║", "▼"
-    c.line(x0, y0, xe, ye, chs, color)
-    c.put(round(xe), round(ye), head, S.bold + color)
-    if label:
-        ly = max(0, min(c.h - 1 if label_y_max is None else label_y_max, round(ye)))
-        lx = max(0, min(c.w - len(label) - 1, round(xe) + (2 if dx >= 0 else -len(label) - 2)))
-        c.text(lx, ly, label, S.bold + (label_color or color))
+def arrow(c, x0, y0, x1, y1, ch, color, head, label="", label_at=None):
+    """Arrow between two points; optional label at a fixed (x, y)."""
+    c.line(x0, y0, x1, y1, ch, color)
+    c.put(round(x1), round(y1), head, S.bold + color)
+    if label and label_at:
+        c.text(*label_at, label, S.bold + color)
+
+# ---------------------------------------------------------------- physics drawing
+
+def draw_forces(c, st):
+    """The four force vectors, anchored away from the airframe so nothing
+    crosses the aircraft, with labels at fixed slots."""
+    lift, drag, thrust = st["lift"], st["drag"], st["thrust"]
+    g = math.radians(st["gamma_deg"])
+    v_scale = 6.0 / max(lift, W, 1.0)      # the bigger of lift/weight = 6 rows
+    h_scale = 7.0 / max(thrust, drag, 1.0)  # the bigger of thrust/drag = 7 cols
+    wing_x = PLANE_X - 2                    # anchor column above the wing
+    nose_x, tail_x = PLANE_X + 18, PLANE_X - 15
+    mid_y = PLANE_Y
+
+    # lift: straight up from the wing
+    ll = lift * v_scale
+    arrow(c, wing_x, mid_y - 2, wing_x, mid_y - 2 - ll, "║", S.green, "▲",
+          f"LIFT {lift:,.0f} lb", (wing_x + 2, int(max(2, mid_y - 3 - ll))))
+    # weight: straight down from below the fuselage
+    wl = W * v_scale
+    y_end = min(HUD_TOP - 2, mid_y + 2 + wl)
+    arrow(c, wing_x, mid_y + 2, wing_x, y_end, "║", S.red, "▼",
+          f"WEIGHT {W:,.0f} lb", (wing_x + 2, HUD_TOP - 2))
+    # thrust: from the nose, along the flight path
+    tx = round(math.cos(g) * thrust * h_scale)
+    ty = round(-math.sin(g) * thrust * h_scale)
+    arrow(c, nose_x, mid_y, nose_x + tx, mid_y + ty, "═", S.yellow, "▶",
+          f"THRUST {thrust:,.0f} lb",
+          (min(GRID_W - 15, nose_x + tx + 2), max(1, mid_y + ty - 1)))
+    # drag: from the tail, against the flight path
+    arrow(c, tail_x, mid_y, tail_x - tx, mid_y - ty, "═", S.magenta, "◀",
+          f"DRAG {drag:,.0f} lb",
+          (max(0, tail_x - tx - 15), mid_y - ty + 1))
 
 # ---------------------------------------------------------------- art
 
 PLANE_FRAMES = {
     "level": [
-        "            ______                ",
-        "   ________|      |________       ",
-        "  (____________________|=≡≈≈≈     ",
-        "      ▛▛               ▜▜        ",
+        "             ______                 ",
+        "  __________|      |__________      ",
+        " (________________________|=≡≈≈≈    ",
+        "     ▛▛                  ▜▜        ",
     ],
     "up": [
-        "         \\                        ",
-        "          \\   ______              ",
-        "   ________\\|      |________      ",
-        "  (____________________|=≡≈≈≈     ",
-        "      ▛▛               ▜▜        ",
+        "          \\                         ",
+        "           \\    ______              ",
+        "  __________\\|      |_________      ",
+        " (______________________|=≡≈≈≈      ",
+        "     ▛▛                  ▜▜        ",
     ],
     "steep": [
-        "           \\                      ",
-        "            \\    ______           ",
-        "    _________\\|      |______      ",
-        "   (__________________|=≡≈≈≈      ",
-        "      ▛▛               ▜▜        ",
+        "            \\                       ",
+        "             \\     ______           ",
+        "  ____________\\|      |_______      ",
+        " (____________________|=≡≈≈≈        ",
+        "     ▛▛                  ▜▜        ",
     ],
     "down": [
-        "             ______               ",
-        "   ________|      |________       ",
-        "  (____________________|=≡≈≈≈╲    ",
-        "      ▛▛          ╲______▜▜      ",
+        "             ______                 ",
+        "  __________|      |__________      ",
+        " (______________________|=≡≈≈≈╲     ",
+        "      ▛▛        ╲_________▜▜      ",
     ],
 }
 
@@ -188,14 +210,13 @@ def plane_frame(state):
     return "up" if nose > 2 else "level"
 
 
-def draw_plane(c, state):
+def draw_plane(c, state, x0=PLANE_X - 15, y0=PLANE_Y - 2, color=None):
     frame = PLANE_FRAMES[plane_frame(state)]
-    x0 = PLANE_X - 18
-    y0 = PLANE_Y - 2
+    color = color or (S.bold + S.cyan)
     for dy, row in enumerate(frame):
-        c.text(x0, y0 + dy, row, S.bold + S.cyan)
+        c.text(x0, y0 + dy, row, color)
 
-# ---------------------------------------------------------------- scenes
+# ---------------------------------------------------------------- shared bits
 
 def flight_status(st):
     if st["stall"]:
@@ -219,46 +240,23 @@ def flight_status(st):
     return " · ".join(bits) or "transitional", S.yellow
 
 
-def draw_vectors(c, st):
-    """Lift, weight, thrust, drag and the net force as arrows."""
-    lift, drag, thrust = st["lift"], st["drag"], st["thrust"]
-    v_scale = 9.0 / W         # weight maps to 9 rows: vertical arrows fit
-    h_scale = 9.0 / 500.0     # thrust/drag map to ~9 cells at cruise
-    g = math.radians(st["gamma_deg"])
-    cx, cy = PLANE_X + 6, PLANE_Y
-    # net force first, so the four labelled vectors draw over it
-    along = thrust - drag - W * math.sin(g)
-    perp = lift - W * math.cos(g)
-    nx = along * math.cos(g) - perp * math.sin(g)
-    ny = along * math.sin(g) + perp * math.cos(g)
-    if math.hypot(nx, ny) > 40:
-        draw_vector(c, cx + 4, cy + 4, nx * h_scale * 0.6, ny * h_scale * 0.6, "░", S.blue,
-                    "NET FORCE", S.blue, label_y_max=GRID_H - 7)
-    lx, ly = -math.sin(g) * lift * v_scale, -math.cos(g) * lift * v_scale
-    draw_vector(c, cx - 9, cy, lx, ly, "║", S.green, f"LIFT {lift:,.0f}", S.green)
-    draw_vector(c, cx - 9, cy, 0, W * v_scale, "║", S.red, f"WEIGHT {W:,.0f}", S.red)
-    tx = math.cos(g) * thrust * h_scale
-    ty = -math.sin(g) * thrust * h_scale
-    draw_vector(c, cx + 15, cy + 1, tx, ty, "═", S.yellow, f"THRUST {thrust:,.0f}", S.yellow)
-    draw_vector(c, cx + 15, cy + 1, -tx, -ty, "═", S.magenta, f"DRAG {drag:,.0f}", S.magenta)
-
-
 def hud(c, st, title, controls, teaching, extra=""):
     status, color = flight_status(st)
     c.text(1, 0, title, S.bold + S.cyan)
-    line = (f" SPEED {st['v'] * KT:3.0f} kt   ALT {st['alt']:,.0f} ft   VSI {st['vs_fpm']:+5.0f} fpm   "
-            f"AOA {st['alpha']:4.1f}°   PWR {st['power'] * 100:3.0f}%")
-    c.text(1, GRID_H - 5, line, S.bold)
+    c.text(1, HUD_TOP, f" SPEED {st['v'] * KT:3.0f} kt   ALT {st['alt']:,.0f} ft   "
+                       f"VSI {st['vs_fpm']:+5.0f} fpm   AOA {st['alpha']:4.1f}°   "
+                       f"PWR {st['power'] * 100:3.0f}%", S.bold)
     if extra:
-        c.text(1, GRID_H - 4, extra, S.dim)
-    c.text(1, GRID_H - 3, f" {status}", color)
-    c.text(1, GRID_H - 2, controls, S.dim)
-    c.text(1, GRID_H - 1, teaching, S.dim)
+        c.text(1, HUD_TOP + 1, extra, S.dim)
+    c.text(1, HUD_TOP + 2, f" {status}", color)
+    c.text(1, HUD_TOP + 3, controls, S.dim)
+    c.text(1, HUD_TOP + 4, teaching, S.dim)
 
+# ---------------------------------------------------------------- scenes
 
 def scene_four_forces(c, st):
+    draw_forces(c, st)
     draw_plane(c, st)
-    draw_vectors(c, st)
     hud(c, st, "MODE 1 · THE FOUR FORCES",
         " ←/→ pitch (AoA)   ↑/↓ power   SPACE reset   1/2/3 scenes   Q quit",
         "Lift = ½ρ·v²·S·CL(AoA) — more speed or more AoA means more lift. "
@@ -266,43 +264,69 @@ def scene_four_forces(c, st):
 
 
 def scene_aoa_stall(c, st):
-    x0, y0 = 14, 8
-    c.text(x0 - 2, y0 - 4, "relative wind  ─────────────────────────────▶", S.dim)
-    c.text(x0 - 2, y0 - 3, "chord line", S.dim)
-    curve = ["        ____                    ", "   ____/    \\____               ",
-             "__/              \\______________", "                      \\___       "]
+    # ---- left zone: wing cross-section, relative wind, AoA
+    wx, wy = 6, 9
+    c.text(wx, wy - 4, "RELATIVE WIND", S.dim)
+    arrow(c, wx + 15, wy - 3, wx + 1, wy - 3, "─", S.dim, "◀")
+    wing = ["            ______                  ",
+            "        ____/    \\____              ",
+            "  _____/             \\______        "]
     tilt = max(-2, min(2, round(-st["alpha"] / 6)))
-    for dy, row in enumerate(curve):
-        c.text(x0 + tilt, y0 + dy, row, S.bold + S.cyan)
-    c.line(x0 - 4, y0 + 1, x0 + 34, y0 + 1 + tilt, "·", S.dim)
+    for dy, row in enumerate(wing):
+        c.text(wx + 2 + tilt, wy + dy, row, S.bold + S.cyan)
+    c.text(wx + 2, wy + 3, "└" + "─" * 30 + "┘ chord line", S.dim)
+    c.text(wx + 2, wy + 5, f"ANGLE OF ATTACK: {st['alpha']:+.1f}°", S.bold + S.yellow)
+    c.text(wx + 2, wy + 6, "(angle between relative wind", S.dim)
+    c.text(wx + 2, wy + 7, " and the chord line)", S.dim)
     if st["stall"]:
-        c.text(x0 + 2, y0 + 5, "≈≈≈≈≈ airflow separated — lift collapsed ≈≈≈≈≈", S.bold + S.red)
+        c.text(wx + 2, wy + 9, "≈≈≈ AIRFLOW SEPARATED —", S.bold + S.red)
+        c.text(wx + 2, wy + 10, "≈≈≈ LIFT HAS COLLAPSED ≈≈≈", S.bold + S.red)
     elif st["buffet"]:
-        c.text(x0 + 2, y0 + 5, "≈≈ burbling — stall warning ≈≈", S.yellow)
+        c.text(wx + 2, wy + 9, "≈≈ burbling — stall warning ≈≈", S.yellow)
 
-    # CL vs AoA mini-plot
-    px, py, pw, ph = 58, 4, 34, 13
-    c.text(px, py - 1, "COEFFICIENT OF LIFT vs ANGLE OF ATTACK", S.bold)
-    c.text(px + pw - 14, py - 1 + 0, f"critical AoA ≈ {CL_MAX_AOA:.0f}°", S.red)
-    amin, amax, clmax = -4, 20, 2.0
-    for gy in range(ph + 1):
-        c.put(px, py + gy, "│", S.dim)
+    # ---- right zone: CL vs AoA plot inside a bordered box
+    px, py, pw, ph = 52, 4, 44, 16
+    c.text(px, py - 1, "COEFFICIENT OF LIFT  vs  ANGLE OF ATTACK", S.bold + S.cyan)
+    c.put(px, py, "┌", S.dim)
+    c.put(px + pw, py, "┐", S.dim)
     c.put(px, py + ph, "└", S.dim)
-    for gx in range(1, pw + 1):
+    c.put(px + pw, py + ph, "┘", S.dim)
+    for gx in range(1, pw):
+        c.put(px + gx, py, "─", S.dim)
         c.put(px + gx, py + ph, "─", S.dim)
-    for aa in range(amin, amax + 1):
-        cx_ = px + 1 + round((aa - amin) / (amax - amin) * (pw - 1))
-        cy_ = py + ph - 1 - round(lift_coeff(aa) / clmax * (ph - 1))
-        c.put(cx_, cy_, "·", S.cyan)
-    for aa in (0, 8, 16):
-        cx_ = px + 1 + round((aa - amin) / (amax - amin) * (pw - 1))
-        c.text(cx_ - 1, py + ph + 1, str(aa), S.dim)
-    ax = px + 1 + round((st["alpha"] - amin) / (amax - amin) * (pw - 1))
-    ay = py + ph - 1 - round(min(st["cl"], clmax) / clmax * (ph - 1))
-    c.put(ax, ay, "●", S.bold + S.yellow)
-    c.text(min(ax + 1, px + pw - 9), max(py, ay - 1), f"CL {st['cl']:.2f}", S.bold + S.yellow)
+    for gy in range(1, ph):
+        c.put(px, py + gy, "│", S.dim)
+        c.put(px + pw, py + gy, "│", S.dim)
 
-    draw_plane(c, st)
+    amin, amax, clmax = -4, 20, 2.0
+    inner_w, inner_h = pw - 1, ph - 1
+
+    def ax_(aa):
+        return px + 1 + round((aa - amin) / (amax - amin) * (inner_w - 1))
+
+    def ay_(cl):
+        return py + ph - 1 - round(min(max(cl, 0.0), clmax) / clmax * (inner_h - 1))
+
+    # critical AoA marker (dashed red)
+    c16 = ax_(CL_MAX_AOA)
+    for gy in range(1, ph):
+        if gy % 2 == 0:
+            c.put(c16, py + gy, "¦", S.red)
+    c.text(min(c16 + 1, px + pw - 12), py + 1, f"stall ~{CL_MAX_AOA:.0f}°", S.red)
+
+    aa = amin
+    while aa <= amax + 0.01:
+        c.put(ax_(aa), ay_(lift_coeff(aa)), "·", S.cyan)
+        aa += 0.5
+    for aa in (0, 8, 16):
+        c.text(ax_(aa) - 1, py + ph + 1, str(aa), S.dim)
+    c.text(px + 1, py + ph + 1, "AoA →", S.dim)
+
+    cax, cay = ax_(st["alpha"]), ay_(st["cl"])
+    c.put(cax, cay, "●", S.bold + S.yellow)
+    c.text(min(cax + 1, px + pw - 9), max(py + 1, cay - 1), f"CL {st['cl']:.2f}",
+           S.bold + S.yellow)
+
     hud(c, st, "MODE 2 · ANGLE OF ATTACK & THE STALL",
         " ↑/↓ angle of attack   SPACE reset   1/2/3 scenes   Q quit",
         "CL grows with AoA up to ~16°, then the airflow separates and lift collapses — "
@@ -311,32 +335,45 @@ def scene_aoa_stall(c, st):
 
 
 def scene_p_factor(c, st):
-    # side view of the propeller disc: the descending blade bites more air
-    px, py = PLANE_X + 28, PLANE_Y + 3
-    c.text(px - 4, py - 6, "PROPELLER DISC, SEEN FROM THE SIDE (flight path →)", S.bold)
-    c.text(px, py - 3, "        ╭───────────╮        ", S.cyan)
-    for i in range(4):
-        c.put(px + 12, py - 2 + i, "│", S.cyan)
-    c.text(px, py + 2, "        ╰───────────╯        ", S.cyan)
     pfac = min(1.0, (st["alpha"] / 16.0) * st["power"])
-    dl = 3 + round(pfac * 7)
-    draw_vector(c, px + 16, py - 2, 0, dl, "║", S.yellow, "down-going blade: MORE thrust", S.yellow)
-    draw_vector(c, px + 5, py - 2, 0, -3, "║", S.dim, "up-going blade", S.dim)
-    c.text(px - 2, py + 4, f"asymmetric thrust: {pfac * 100:3.0f}%", S.bold + S.yellow)
 
-    # top view inset with yaw arrow
-    tx, ty = 6, 4
-    c.text(tx, ty - 1, "SEEN FROM ABOVE", S.bold)
-    c.text(tx, ty, "        ___        ", S.bold + S.cyan)
-    c.text(tx, ty + 1, "  _____/o≈≈        ", S.bold + S.cyan)
-    c.text(tx, ty + 2, " |__________       ", S.bold + S.cyan)
-    yaw_len = 2 + round(pfac * 8)
-    draw_vector(c, tx + 12, ty + 1, -yaw_len, -2, "═", S.red, "nose yaws LEFT", S.red)
-    c.text(tx, ty + 4, "other left-turners:", S.dim)
-    c.text(tx, ty + 5, " torque → rolls right ●●●○○", S.dim)
-    c.text(tx, ty + 6, " slipstream → spirals up to the tail ●●○○○", S.dim)
+    # ---- left zone: the aircraft seen from above, yawing left
+    tx, ty = 6, 6
+    c.text(tx, ty - 2, "SEEN FROM ABOVE", S.bold)
+    c.text(tx, ty, "        ______        ", S.bold + S.cyan)
+    c.text(tx, ty + 1, "  _____/ o    ≡≈≈≈≈  ", S.bold + S.cyan)
+    c.text(tx, ty + 2, " |__________         ", S.bold + S.cyan)
+    yaw_len = 3 + round(pfac * 5)
+    arrow(c, tx + 28, ty + 1, tx + 28 - yaw_len, ty + 3, "═", S.red, "◀")
+    c.text(tx, ty + 5, f"P-FACTOR YAW: nose pulls LEFT  ({pfac * 100:3.0f}%)", S.bold + S.red)
+    c.text(tx, ty + 6, f"correct with RIGHT rudder pressure", S.dim)
 
-    draw_plane(c, st)
+    # ---- right zone: propeller disc seen from the side
+    dx, dy = 52, 6
+    c.text(dx, dy - 2, "PROPELLER DISC · SIDE VIEW", S.bold)
+    c.text(dx, dy, "     ╭───────────────╮     ", S.cyan)
+    c.text(dx, dy + 1, "    ╱                   ╲   ", S.cyan)
+    c.text(dx, dy + 2, "   ║                     ║  ", S.cyan)
+    c.text(dx, dy + 3, "   ║                     ║  ", S.cyan)
+    c.text(dx, dy + 4, "    ╲                   ╱   ", S.cyan)
+    c.text(dx, dy + 5, "     ╰───────────────╯     ", S.cyan)
+    blade_len = 1 + round(pfac * 3)
+    # down-going blade (right of centre) bites more air
+    arrow(c, dx + 13, dy + 1, dx + 13, dy + 1 + blade_len, "║", S.yellow, "▼")
+    # up-going blade (left of centre): smaller
+    arrow(c, dx + 8, dy + 4, dx + 8, dy + 4 - blade_len // 2 - 1, "║", S.dim, "▲")
+    c.text(dx, dy + 7, "▼ down-going blade → MORE thrust", S.bold + S.yellow)
+    c.text(dx, dy + 8, "▲ up-going blade → less thrust", S.dim)
+    c.text(dx, dy + 10, "at high NOSE-UP attitude the disc is", S.dim)
+    c.text(dx, dy + 11, "tilted; the descending blade meets", S.dim)
+    c.text(dx, dy + 12, "the airflow at a larger angle", S.dim)
+
+    # ---- bottom: other left-turning tendencies
+    c.text(6, 20, "OTHER LEFT-TURNING TENDENCIES", S.bold)
+    c.text(6, 21, " torque reaction → rolls right (opposite to prop spin)", S.dim)
+    c.text(6, 22, " slipstream → corkscrews around the fuselage, pushing the tail", S.dim)
+    c.text(6, 23, " gyroscopic precession → felt on tailwheel raise (not in tricycles)", S.dim)
+
     hud(c, st, "MODE 3 · P-FACTOR & LEFT-TURNING TENDENCIES",
         " ↑/↓ power   ←/→ angle of attack   SPACE reset   1/2/3 scenes   Q quit",
         "At high AoA the down-going blade (right side) takes a bigger bite of air "
