@@ -22,6 +22,7 @@ python3 ppl_trainer.py
 | 🌡️ Conversions: Spain ↔ USA | ft/m, NM/km, °C/°F, hPa/inHg, kt/km/h, kg/lb, L/gal — endless generated drills with tolerance for mental-math shortcuts |
 | 📚 EASA Question Banks | exam-style questions by subject with explanations — AGK available in English and Spanish — see [banks/README.md](banks/README.md) |
 | 🎮 Aerodynamics Visual Lab | 2D retro simulator — the four forces, AoA & stall with a live CL curve, P-factor & left-turning tendencies |
+| ✈️ Controls & Axes | interactive plane lab (top/front/side views along the three axes) + drill: surfaces → ailerons/elevator/rudder → roll/pitch/yaw → axes → stability |
 
 ## Question banks from your own books
 
