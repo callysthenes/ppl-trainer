@@ -23,6 +23,7 @@ python3 ppl_trainer.py
 | 📚 EASA Question Banks | exam-style questions by subject with explanations — AGK available in English and Spanish — see [banks/README.md](banks/README.md) |
 | 🎮 Aerodynamics Visual Lab | 2D retro simulator — the four forces, AoA & stall with a live CL curve, P-factor & left-turning tendencies |
 | ✈️ Controls & Axes | interactive plane lab (top/front/side views along the three axes) + drill: surfaces → ailerons/elevator/rudder → roll/pitch/yaw → axes → stability |
+| 🎛️ Primary & Secondary Controls | what the pilot commands vs what is built in — flaps, slats, spoilers, trim vs winglets, dihedral, slots — with real aircraft examples (Cub, PA-28, C172, Bf 109, 737, Concorde) |
 
 ## Question banks from your own books
 
