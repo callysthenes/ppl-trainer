@@ -10,8 +10,15 @@ Terminal games to memorize pilot theory (PPL(A)), built around three ideas:
 ## Run
 
 ```bash
-python3 ppl_trainer.py
+python3 ppl_trainer.py     # terminal version
+python3 web.py             # web version (opens http://127.0.0.1:8615)
 ```
+
+The web version mirrors the terminal suite in the browser: quiz engine
+with the same mastery algorithm, flashcards, reference tables, the
+interactive controls labs as SVG diagrams, and the flight sim on a real
+canvas. Question banks (including your private captures) load from
+`banks/` — served by `web.py`, so it works fully offline.
 
 ## Subjects
 
