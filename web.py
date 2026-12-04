@@ -15,7 +15,7 @@ import webbrowser
 from socketserver import ThreadingTCPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PORT = int(sys.argv[1]) if len(sys.argv) and sys.argv[1].isdigit() else 8615
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 8615
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
