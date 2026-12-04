@@ -39,8 +39,19 @@ def main():
         lang, test_id = m.group(1), m.group(2)
         tests.setdefault(test_id, {})[lang] = json.loads(entries_json)
 
-    items, skipped = [], []
+    out_path = ROOT / "banks" / "private" / f"{out_key}.json"
+    # merge with the existing bank so re-running accumulates instead of replacing
+    existing_items = []
     seen = set()
+    if out_path.exists():
+        try:
+            existing_items = json.loads(out_path.read_text(encoding="utf-8")).get("questions", [])
+        except (OSError, json.JSONDecodeError):
+            existing_items = []
+    for q in existing_items:
+        seen.add(norm_stem(q.get("q_es") or q.get("q", "")))
+
+    items, skipped = [], []
     for test_id in sorted(tests):
         langs = tests[test_id]
         es_entries = langs.get("es", [])
@@ -79,17 +90,18 @@ def main():
                 item["user_failed"] = True
             items.append(item)
 
-    out_path = ROOT / "banks" / "private" / f"{out_key}.json"
+    merged = existing_items + items
     out_path.write_text(json.dumps({
         "title": title,
         "source": "aerotestppl.es — captured from your own account for personal offline study. Do not distribute.",
-        "questions": items,
+        "questions": merged,
     }, indent=1, ensure_ascii=False), encoding="utf-8")
 
     failed = sum(1 for i in items if i.get("user_failed"))
     topics = sorted({i.get("topic", "") for i in items})
     print(f"wrote {out_path}")
-    print(f"questions: {len(items)}  duplicates/invalid skipped: {len(skipped)}  failed-flagged: {failed}")
+    print(f"questions: {len(merged)} total ({len(items)} new)  "
+          f"duplicates/invalid skipped: {len(skipped)}  failed-flagged: {failed}")
     print("topics:", ", ".join(t for t in topics if t))
 
 
