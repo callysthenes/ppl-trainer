@@ -207,3 +207,21 @@ svg.lab .vt { fill: var(--accent); font: bold 13px monospace; }
 /* question figures */
 .qimgs { display: flex; gap: 14px; margin: 14px 0 4px; flex-wrap: wrap; }
 .qimgs img { max-width: 320px; max-height: 220px; background: #f1f5f9; border: 2px solid var(--line); }
+
+/* lesson overlay + screens */
+.lesson-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(5, 10, 18, 0.92);
+  display: flex; flex-direction: column;
+}
+.lesson-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; background: var(--panel); border-bottom: 3px solid var(--accent);
+  font-size: 15px;
+}
+.lesson-frame { flex: 1; width: 100%; border: 0; background: var(--bg); }
+.lesson-frame.full { height: calc(100vh - 60px); }
+#screen-lesson .lesson-bar { display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px; background: var(--panel); border-bottom: 3px solid var(--accent); }
+.animbtn { margin-top: 10px; border-color: var(--yellow); color: var(--yellow); }
+.animbtn:hover:not(:disabled) { background: var(--yellow); color: var(--bg); }

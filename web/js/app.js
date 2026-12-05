@@ -305,6 +305,7 @@ window.App = (() => {
       { key: "secondary-drill", icon: "⌨️", name: "Primary vs Secondary — drill", desc: "classification, effects and real-aircraft trivia", type: "quiz", gen: genSecondary, masteredAt: 2, ids: DATA.SECONDARY_DRILL.map((d) => d.id) },
     ]},
     { key: "banks", icon: "📚", title: "EASA Question Banks", tag: "your captured tests + book banks (EN/ES)", games: [], dynamic: true },
+    { key: "animations", icon: "🎬", title: "Visual Explanations", tag: "AI-generated interactive lessons for the topics you test", games: [], dynamic: true },
     { key: "simulator", icon: "🎮", title: "Aerodynamics Visual Lab", tag: "2D flight sim — four forces · stall · P-factor", games: [
       { key: "sim-forces", icon: "🛩️", name: "The Four Forces", desc: "pitch & power — watch the vectors balance", type: "sim", mode: 1 },
       { key: "sim-stall", icon: "⚠️", name: "Angle of Attack & Stall", desc: "pull past 16° and watch the CL curve collapse", type: "sim", mode: 2 },
@@ -381,7 +382,56 @@ window.App = (() => {
       <p class="dim">⚠ the names CROSS: pitch is about the lateral axis but gives LONGITUDINAL stability; roll about the longitudinal axis gives LATERAL stability.</p>`;
   }
 
-  // ------------------------------------------------------------- banks
+  // ------------------------------------------------------------- animations (generated lessons)
+  const ANIM_DIR = "/generated_animations";
+  let ANIMS = [];          // [{file, title, description, topics[], lang}]
+  let animationsLoaded = false;
+
+  async function loadAnimations() {
+    if (animationsLoaded) return;
+    try {
+      const r = await fetch(`${ANIM_DIR}/index.json`);
+      if (r.ok) ANIMS = (await r.json()).animations || [];
+    } catch {}
+    animationsLoaded = true;
+    const pack = PACKS.find((p) => p.key === "animations");
+    if (pack && ANIMS.length) {
+      pack.games = ANIMS.map((a, i) => ({
+        key: `anim-${i}`, icon: "🎬", name: a.title || a.file,
+        desc: a.description || "interactive lesson", type: "lesson",
+        file: `${ANIM_DIR}/${a.file}`, topics: a.topics || [],
+      }));
+    }
+  }
+
+  function animationsForTopic(topic) {
+    if (!topic) return [];
+    const t = norm(topic);
+    return ANIMS.filter((a) => (a.topics || []).some((tt) => norm(tt) === t || t.includes(norm(tt)) || norm(tt).includes(t)));
+  }
+
+  let lessonOverlay = null;
+  function openLessonOverlay(file, title) {
+    closeLessonOverlay();
+    lessonOverlay = document.createElement("div");
+    lessonOverlay.className = "lesson-overlay";
+    lessonOverlay.innerHTML = `
+      <div class="lesson-bar"><b>🎬 ${esc(title || "Interactive lesson")}</b>
+        <button class="btn" onclick="App.closeLessonOverlay()">✖ close lesson</button></div>
+      <iframe class="lesson-frame" src="${esc(file)}"></iframe>`;
+    document.body.appendChild(lessonOverlay);
+  }
+  function closeLessonOverlay() {
+    if (lessonOverlay) { lessonOverlay.remove(); lessonOverlay = null; }
+  }
+  function openLessonScreen(file, title) {
+    setScreen("lesson");
+    setHTML(`<div class="lesson-bar screen"><b>🎬 ${esc(title || "Interactive lesson")}</b>
+      <button class="btn big" onclick="App.backToPack()">✖ close lesson</button></div>
+      <iframe class="lesson-frame full" src="${esc(file)}"></iframe>`);
+  }
+
+  // ------------------------------------------------------------- banks  // ------------------------------------------------------------- banks
   const BANK_PATHS = {
     public: ["/banks/hpl.json", "/banks/agk.json", "/banks/met.json", "/banks/com.json", "/banks/fpp.json"],
     private: ["/banks/private/agk-aerotest.json", "/banks/private/agk-aerotest-all.json"],
@@ -408,7 +458,8 @@ window.App = (() => {
         for (let i = choices.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [choices[i], choices[j]] = [choices[j], choices[i]]; }
         const expl = (es ? q.explanation_es : q.explanation) || "";
         const src = q.source ? ` 📖 ${q.source}` : "";
-        return { text: es ? q.q_es : q.q, imgs: q.imgs || null, choices, answers: [correct],
+        return { text: es ? q.q_es : q.q, imgs: q.imgs || null, topic: q.topic || "",
+          choices, answers: [correct],
           reveal: `${q.answer} — ${correct}${expl ? ` · ${expl}` : ""}${src}`, pause: true,
           warn: q.user_failed };
       };
@@ -453,6 +504,7 @@ window.App = (() => {
     if (!game) return;
     if (game.type === "lab") { openLab(game.lab); return; }
     if (game.type === "sim") { openSim(game.mode); return; }
+    if (game.type === "lesson") { openLessonScreen(game.file, game.name); return; }
     if (game.type === "cards") { openCards(packKey + "-" + game.key, game.cards()); return; }
     if (game.type === "table") { openTable(game.name, game.render); return; }
     const ids = typeof game.ids === "function" ? game.ids() : game.ids;
@@ -520,6 +572,11 @@ window.App = (() => {
     fb.innerHTML = (ok ? `<div class="ok">✔ Correct!</div>` : `<div class="no">✘ ${raw && raw.trim() && !Q.current.q.choices ? `You said “${esc(raw.trim())}”. ` : ""}Correct answer:</div>`)
       + `<div class="reveal">${Q.current.q.reveal}</div>`
       + (just ? `<div class="mastered">🎯 Mastered — off your active list!</div>` : "");
+    const anims = animationsForTopic(Q.current.q.topic);
+    if (anims.length) {
+      const a = anims[0];
+      fb.innerHTML += `<button class="btn animbtn" onclick="App.openLessonOverlay('${ANIM_DIR}/${esc(a.file)}', '${esc(a.title).replace(/'/g, "")}')">🎬 There's an interactive lesson on this — watch it</button>`;
+    }
     $("#submit").disabled = true;
     $("#nextwrap").innerHTML = `<button class="btn big" id="next">Next ▶</button>`;
     $("#next").focus();
@@ -673,6 +730,11 @@ window.App = (() => {
       loadBanks().then(() => { if (currentPack === "banks") showPack("banks"); });
       return;
     }
+    if (pack.key === "animations" && !animationsLoaded) {
+      setHTML(`<h2>${pack.icon} ${esc(pack.title)}</h2><p class="dim">loading animations…</p>`);
+      loadAnimations().then(() => { if (currentPack === "animations") showPack("animations"); });
+      return;
+    }
     const list = (pack.games || []).map((g) => {
       const total = (g.ids || []).length;
       const pr = (store().prog || {})[g.key] || {};
@@ -743,6 +805,7 @@ window.App = (() => {
   function boot() {
     showHome();
     loadBanks().then(() => { if (document.body.dataset.screen === "home") showHome(); });
+    loadAnimations();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => App.boot());

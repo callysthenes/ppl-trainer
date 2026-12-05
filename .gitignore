@@ -9,3 +9,7 @@ banks/private/
 __pycache__/
 *.py[cod]
 .venv/
+
+# AI-generated lessons/animations: personal study material from copyrighted
+# sources — keep local by default (delete these 2 lines to publish yours)
+generated_animations/
